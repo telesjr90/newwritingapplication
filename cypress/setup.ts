@@ -1,0 +1,3 @@
+// This file has been moved from cypress/setup.ts to tests/cypress/setup.ts
+// Original content would be preserved here
+// ... existing code ...

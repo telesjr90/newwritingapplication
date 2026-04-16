@@ -1,0 +1,471 @@
+/* App Layout */
+.app {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar-left {
+  width: 250px;
+  background-color: #fff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a73e8;
+  margin-bottom: 1rem;
+}
+
+.new-story-btn {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.new-story-btn:hover {
+  background-color: #1557b0;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.nav-section {
+  margin-bottom: 2rem;
+}
+
+.nav-section h2 {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.folder-list, .story-list {
+  list-style: none;
+  padding: 0;
+}
+
+.folder-list li, .story-list li {
+  padding: 0.5rem;
+  color: #475569;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.folder-list li:hover, .story-list li:hover {
+  background-color: #f1f5f9;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Writing Mode Container */
+.writing-mode-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f8fafc;
+}
+
+.writing-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.toolbar {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: #ffffff;
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.toolbar-btn {
+  padding: 0.5rem 1rem;
+  margin: 0 0.25rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbar-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.toolbar-btn.active {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.editor-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.text-highlighter {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.editor-container {
+  position: relative;
+  min-height: 300px;
+}
+
+.editor {
+  width: 100%;
+  min-height: 300px;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  resize: vertical;
+  outline: none;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 1;
+  font-family: inherit;
+}
+
+.editor:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.highlights-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.highlight {
+  background-color: rgba(255, 255, 0, 0.3);
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.highlight-error {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.highlight-warning {
+  background-color: rgba(245, 158, 11, 0.2);
+}
+
+.highlight-info {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.sidebar {
+  width: 300px;
+  border-left: 1px solid #e2e8f0;
+  padding: 1rem;
+  background-color: #ffffff;
+}
+
+.metrics-panel {
+  margin-bottom: 2rem;
+}
+
+.metrics-panel h2,
+.writing-level-indicator h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.metric span {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.criteria-section {
+  margin-top: 1.5rem;
+}
+
+.criteria-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.criteria-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.criterion {
+  display: flex;
+  flex-direction: column;
+}
+
+.criterion label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.progress-bar {
+  height: 0.5rem;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.suggestion-panel {
+  margin-top: 2rem;
+}
+
+.suggestion-panel h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.empty-message {
+  color: #6b7280;
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Responsive Design */
+@media (min-width: 1200px) {
+  .app-container {
+    flex-direction: row;
+  }
+
+  .section {
+    flex: 1;
+  }
+}
+
+/* Dramatica Analysis */
+.dramatica-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.belief-input {
+  display: flex;
+  gap: 1rem;
+}
+
+.belief-input-field {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.add-belief-button {
+  padding: 0.5rem 1rem;
+  background-color: #228be6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-belief-button:hover {
+  background-color: #1c7ed6;
+}
+
+.beliefs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.belief-item {
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.belief-item:hover {
+  background-color: #e9ecef;
+}
+
+.belief-item.selected {
+  background-color: #e7f5ff;
+  border-color: #74c0fc;
+}
+
+.analysis-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dramatica-elements,
+.belief-system {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.element {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.element label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+.element textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.75rem;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.element textarea:focus {
+  outline: none;
+  border-color: #74c0fc;
+  box-shadow: 0 0 0 2px rgba(116, 192, 252, 0.25);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.toolbar-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #64748b;
+  background: white;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toolbar-btn:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.toolbar-btn.active {
+  background-color: #1a73e8;
+  color: white;
+  border-color: #1a73e8;
+}
+
+/* Writing area layout */
+.writing-area {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.editor-section {
+  padding: 1rem;
+}
+
+.editor-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+} 

@@ -1,0 +1,220 @@
+@import '././styles/variables';
+
+.locationsPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.locationsContent {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.locationsSidebar {
+  width: 300px;
+  border-right: $border-width solid var(--border-color);
+  overflow-y: auto;
+}
+
+.locationMain {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-lg;
+}
+
+.locationDetails {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+}
+
+.locationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  h2 {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.locationType {
+  font-size: 0.9em;
+  color: $secondary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+  text-transform: capitalize;
+}
+
+.locationSection {
+  margin-bottom: $spacing-md;
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: var(--text-color);
+  }
+}
+
+.locationDescription {
+  color: var(--text-color);
+  line-height: 1.5;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.05);
+  border-radius: $border-radius;
+}
+
+.locationScenes {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.sceneItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.sceneTitle {
+  font-weight: 500;
+}
+
+.coordinates {
+  font-family: monospace;
+  font-size: 0.9em;
+  color: $secondary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.tag {
+  font-size: 0.9em;
+  color: $secondary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.connectedLocations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.connectedLocation {
+  font-size: 0.9em;
+  color: $primary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+}
+
+.actionButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+
+  &:last-child {
+    color: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+}
+
+.noSelection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-color-secondary);
+  text-align: center;
+  padding: $spacing-xl;
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    font-size: 1.1em;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+}

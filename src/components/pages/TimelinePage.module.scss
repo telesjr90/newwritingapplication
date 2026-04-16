@@ -1,0 +1,255 @@
+@import '././styles/variables';
+
+.timelinePage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.timelineContent {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+.timelineContainer {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 50px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--border-color);
+  }
+}
+
+.timelineEvent {
+  position: relative;
+  margin-bottom: $spacing-lg;
+  opacity: 0.9;
+  transition: $transition-base;
+
+  &:hover {
+    opacity: 1;
+    transform: translateX(4px);
+
+    .eventMarker {
+      transform: scale(1.2);
+    }
+  }
+
+  &.plotPoint .eventMarker {
+    background-color: $primary-color;
+  }
+
+  &.characterDevelopment .eventMarker {
+    background-color: $success-color;
+  }
+
+  &.revelation .eventMarker {
+    background-color: $warning-color;
+  }
+
+  &.action .eventMarker {
+    background-color: $danger-color;
+  }
+}
+
+.eventMarker {
+  position: absolute;
+  left: -50px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  border: 3px solid var(--bg-color);
+  transition: $transition-base;
+}
+
+.eventContent {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.eventHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.eventMeta {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.eventChapter {
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.eventType {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  color: $primary-color;
+  border-radius: $border-radius;
+  text-transform: capitalize;
+}
+
+.eventImpact {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius;
+  text-transform: capitalize;
+
+  &.major {
+    background-color: rgba($danger-color, 0.1);
+    color: $danger-color;
+  }
+
+  &.minor {
+    background-color: rgba($info-color, 0.1);
+    color: $info-color;
+  }
+}
+
+.eventTime {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.eventDate {
+  font-weight: 500;
+}
+
+.eventDescription {
+  color: var(--text-color);
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+}
+
+.eventDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  h4 {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: var(--text-color);
+  }
+}
+
+.eventCharacters {
+  margin-bottom: $spacing-sm;
+}
+
+.characterTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.characterTag {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  color: var(--text-color);
+  border-radius: $border-radius;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.2);
+  }
+}
+
+.eventLocation {
+  span {
+    color: $secondary-color;
+  }
+}
+
+.eventActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+}
+
+.actionButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+
+  &:last-child {
+    color: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+}

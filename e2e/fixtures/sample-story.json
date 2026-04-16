@@ -1,0 +1,121 @@
+{
+  "title": "The Journey Home",
+  "acts": [
+    {
+      "name": "Act 1",
+      "scenes": [
+        {
+          "name": "Scene 1",
+          "description": "Opening scene - A weary traveler stands at a crossroads, contemplating the long path ahead.",
+          "characters": ["Traveler", "Old Merchant"],
+          "location": "Crossroads",
+          "timeframe": "Dawn"
+        },
+        {
+          "name": "Scene 2",
+          "description": "Inciting incident - The traveler receives a mysterious letter from home.",
+          "characters": ["Traveler", "Messenger"],
+          "location": "Village Inn",
+          "timeframe": "Morning"
+        }
+      ]
+    },
+    {
+      "name": "Act 2",
+      "scenes": [
+        {
+          "name": "Scene 3",
+          "description": "Rising action - The traveler faces their first major obstacle on the journey.",
+          "characters": ["Traveler", "Mountain Guide", "Fellow Travelers"],
+          "location": "Mountain Pass",
+          "timeframe": "Midday"
+        },
+        {
+          "name": "Scene 4",
+          "description": "Midpoint - A revelation changes the traveler's understanding of home.",
+          "characters": ["Traveler", "Wise Woman", "Village Elder"],
+          "location": "Ancient Temple",
+          "timeframe": "Sunset"
+        }
+      ]
+    },
+    {
+      "name": "Act 3",
+      "scenes": [
+        {
+          "name": "Scene 5",
+          "description": "Climactic moment - The traveler must make a choice between two paths.",
+          "characters": ["Traveler", "Spirit Guide", "Shadow Self"],
+          "location": "Mystical Grove",
+          "timeframe": "Midnight"
+        },
+        {
+          "name": "Scene 6",
+          "description": "Resolution - The true meaning of home is discovered.",
+          "characters": ["Traveler", "Family", "Village Community"],
+          "location": "Home Village",
+          "timeframe": "Dawn"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Traveler",
+      "role": "PROTAGONIST",
+      "traits": ["determined", "reflective", "adaptable"],
+      "arc": {
+        "startingState": "lost",
+        "endingState": "found",
+        "progression": [
+          { "chapter": 1, "state": "lost" },
+          { "chapter": 3, "state": "searching" },
+          { "chapter": 6, "state": "found" }
+        ]
+      }
+    },
+    {
+      "name": "Wise Woman",
+      "role": "MENTOR",
+      "traits": ["mysterious", "insightful", "nurturing"],
+      "arc": {
+        "startingState": "guiding",
+        "endingState": "revealing",
+        "progression": [
+          { "chapter": 2, "state": "guiding" },
+          { "chapter": 4, "state": "testing" },
+          { "chapter": 5, "state": "revealing" }
+        ]
+      }
+    }
+  ],
+  "themes": [
+    {
+      "name": "The Nature of Home",
+      "description": "Exploring what home truly means beyond physical location",
+      "strength": 0.9,
+      "occurrences": [
+        { "chapter": 1, "strength": 0.5 },
+        { "chapter": 3, "strength": 0.7 },
+        { "chapter": 6, "strength": 1.0 }
+      ]
+    },
+    {
+      "name": "Self-Discovery",
+      "description": "The journey of understanding oneself through physical travel",
+      "strength": 0.8,
+      "occurrences": [
+        { "chapter": 2, "strength": 0.6 },
+        { "chapter": 4, "strength": 0.8 },
+        { "chapter": 5, "strength": 0.9 }
+      ]
+    }
+  ],
+  "metadata": {
+    "genre": "Literary Fiction",
+    "timespan": "One Month",
+    "wordCount": 25000,
+    "createdAt": "2024-01-27T10:00:00Z",
+    "lastModified": "2024-01-27T10:00:00Z"
+  }
+}

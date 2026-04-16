@@ -1,0 +1,41 @@
+.section {
+  @apply mb-8;
+}
+
+.sectionTitle {
+  @apply mb-6 text-2xl font-bold text-gray-900;
+}
+
+.devices {
+  @apply space-y-8;
+}
+
+.symbolism,
+.irony {
+  @apply space-y-4;
+}
+
+.deviceList {
+  @apply grid gap-4 grid-cols-1 md:grid-cols-2;
+}
+
+.deviceItem {
+  @apply p-4 bg-white rounded-lg shadow-sm;
+}
+
+.deviceHeader {
+  @apply flex items-center gap-2 mb-2;
+
+  svg {
+    @apply text-blue-500;
+  }
+}
+
+.meaning,
+.description {
+  @apply text-gray-600;
+}
+
+.context {
+  @apply mt-3 p-2 bg-blue-50 rounded-md;
+}

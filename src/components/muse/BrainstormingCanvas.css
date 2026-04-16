@@ -1,0 +1,24 @@
+.brainstorming-canvas {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.canvas {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Set a fixed height for the canvas */
+    border: 1px dashed #ccc;
+    overflow: hidden;
+}
+
+.idea {
+    position: absolute;
+    padding: 10px;
+    background-color: #4f46e5;
+    color: white;
+    border-radius: 5px;
+    cursor: move;
+    user-select: none; /* Prevent text selection while dragging */
+} 

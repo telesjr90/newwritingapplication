@@ -1,0 +1,40 @@
+{
+  "title": "Harry Potter and the Philosopher's Stone",
+  "author": "J.K. Rowling",
+  "type": "novel",
+  "genre": "Fantasy",
+  "targetAudience": "Young Adult",
+  "synopsis": "The final scene from Harry Potter and the Philosopher's Stone, where Harry returns to his muggle family after his first year at Hogwarts, showing the contrast between his magical and non-magical life.",
+  "analysis": {
+    "themes": ["Family", "Magic vs Mundane", "Power Dynamics", "Coming of Age"],
+    "characters": [
+      {
+        "name": "Harry Potter",
+        "role": "Protagonist",
+        "traits": ["Brave", "Mischievous", "Resilient"]
+      },
+      {
+        "name": "Uncle Vernon",
+        "role": "Antagonist",
+        "traits": ["Hostile", "Intolerant", "Fearful of Magic"]
+      },
+      {
+        "name": "Mrs. Weasley",
+        "role": "Supporting",
+        "traits": ["Kind", "Maternal", "Accepting"]
+      }
+    ],
+    "settings": [
+      {
+        "name": "Train Station",
+        "description": "The boundary between magical and muggle worlds",
+        "significance": "Represents the transition between Harry's two lives"
+      }
+    ]
+  },
+  "exportPreferences": {
+    "format": "pdf",
+    "includeNotes": true,
+    "includeMeta": true
+  }
+}

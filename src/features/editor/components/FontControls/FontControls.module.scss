@@ -1,0 +1,144 @@
+.fontControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.fontSizeControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fontSizeButton {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--background-hover);
+    border-color: var(--primary-color);
+  }
+
+  &:active {
+    background-color: var(--background-active);
+  }
+}
+
+.fontSizeDisplay {
+  min-width: 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-color);
+}
+
+.fontFamilyControls {
+  flex: 1;
+}
+
+.fontFamilySelect {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary-color);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--focus-ring-color);
+  }
+}
+
+.lineHeightControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lineHeightButton {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--background-hover);
+    border-color: var(--primary-color);
+  }
+
+  &:active {
+    background-color: var(--background-active);
+  }
+}
+
+.lineHeightDisplay {
+  min-width: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-color);
+}
+
+// Dark theme adjustments
+:global([data-theme='dark']) {
+  .fontControls {
+    background-color: var(--background-color-dark);
+    border-color: var(--border-color-dark);
+  }
+
+  .fontSizeButton,
+  .lineHeightButton {
+    color: var(--text-color-dark);
+    border-color: var(--border-color-dark);
+
+    &:hover {
+      background-color: var(--background-hover-dark);
+      border-color: var(--primary-color);
+    }
+
+    &:active {
+      background-color: var(--background-active-dark);
+    }
+  }
+
+  .fontFamilySelect {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-dark);
+    border-color: var(--border-color-dark);
+
+    &:hover {
+      border-color: var(--primary-color);
+    }
+
+    option {
+      background-color: var(--background-color-dark);
+      color: var(--text-color-dark);
+    }
+  }
+
+  .fontSizeDisplay,
+  .lineHeightDisplay {
+    color: var(--text-color-dark);
+  }
+}

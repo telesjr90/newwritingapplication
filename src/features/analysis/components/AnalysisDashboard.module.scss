@@ -1,0 +1,226 @@
+@import '@/styles/abstracts/variables';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--background-paper);
+  position: relative;
+}
+
+.progressBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--background-default);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  position: absolute;
+  top: 6px;
+  left: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.realTimeAnalysis {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--background-default);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  padding: 0.75rem 1rem;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--background-hover);
+  }
+
+  &.selected {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+  }
+}
+
+.tabContent {
+  flex: 1;
+  overflow-y: auto;
+  display: none;
+  padding: 1rem;
+
+  &.active {
+    display: block;
+  }
+}
+
+.historySection {
+  border-top: 1px solid var(--border-color);
+  padding: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+// Panel Styles
+.panel {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.panelTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.panelActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.panelContent {
+  background-color: var(--background-default);
+  border-radius: var(--border-radius-sm);
+  padding: 1rem;
+}
+
+// Loading States
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+}
+
+.loadingSpinner {
+  margin-right: 0.5rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Empty States
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  text-align: center;
+
+  .material-icons {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+  }
+}
+
+// Dark Theme Adjustments
+:global([data-theme='dark']) {
+  .container {
+    background-color: var(--background-paper-dark);
+  }
+
+  .progressBar {
+    background-color: var(--background-paper-dark);
+  }
+
+  .progressText {
+    color: var(--text-secondary-dark);
+  }
+
+  .tabs {
+    background-color: var(--toolbar-background-dark);
+    border-color: var(--border-color-dark);
+  }
+
+  .tab {
+    color: var(--text-color-dark);
+
+    &:hover {
+      background-color: var(--button-hover-background-dark);
+    }
+
+    &.selected {
+      color: var(--primary-color);
+    }
+  }
+
+  .panelContent {
+    background-color: var(--background-paper-dark);
+  }
+
+  .panelTitle {
+    color: var(--text-color-dark);
+  }
+
+  .loading,
+  .emptyState {
+    color: var(--text-secondary-dark);
+  }
+
+  .historySection {
+    border-color: var(--border-color-dark);
+  }
+}

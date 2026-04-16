@@ -1,0 +1,329 @@
+.narrative-analysis {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.narrative-analysis.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.narrative-analysis.loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.narrative-analysis.error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--error-color);
+}
+
+.narrative-analysis .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.narrative-analysis .close-button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.narrative-analysis .close-button:hover {
+    color: var(--primary-color);
+}
+
+.narrative-analysis .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.narrative-analysis section {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.narrative-analysis h3 {
+    margin-bottom: 1rem;
+    color: var(--heading-color);
+}
+
+/* Story Points */
+.points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+/* Character Journeys */
+.journeys-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.journey-item {
+    background-color: var(--surface-color-alt);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.journey-item:hover {
+    transform: translateY(-2px);
+}
+
+.journey-item.selected {
+    border: 2px solid var(--primary-color);
+}
+
+.journey-timeline {
+    position: relative;
+    height: 4px;
+    background-color: var(--border-color);
+    margin-top: 1rem;
+}
+
+.journey-state {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.state-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-bottom: 4px;
+}
+
+.state-label {
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transform: rotate(-45deg);
+    transform-origin: top left;
+}
+
+/* Throughlines */
+.throughlines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.throughline-item {
+    background-color: var(--surface-color-alt);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.throughline-item.selected {
+    border: 2px solid var(--primary-color);
+}
+
+.throughline-progression {
+    position: relative;
+    height: 4px;
+    background-color: var(--border-color);
+    margin-top: 1rem;
+}
+
+.milestone {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.milestone-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-bottom: 4px;
+}
+
+.milestone-label {
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transform: rotate(-45deg);
+    transform-origin: top left;
+}
+
+/* Themes */
+.themes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.theme-card {
+    background-color: var(--surface-color-alt);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.theme-card:hover {
+    transform: translateY(-2px);
+}
+
+.theme-card.selected {
+    border: 2px solid var(--primary-color);
+}
+
+.theme-occurrences {
+    margin-top: 1rem;
+}
+
+.occurrence {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.occurrence:last-child {
+    border-bottom: none;
+}
+
+.occurrence-type {
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+}
+
+.occurrence-strength {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Consistency */
+.issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.issue-item {
+    background-color: var(--surface-color-alt);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+.issue-item.high {
+    border-left-color: var(--error-color);
+}
+
+.issue-item.medium {
+    border-left-color: var(--warning-color);
+}
+
+.issue-item.low {
+    border-left-color: var(--success-color);
+}
+
+.issue-item.selected {
+    border: 2px solid var(--primary-color);
+}
+
+.issue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.severity {
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.issue-item.high .severity {
+    background-color: var(--error-color-light);
+    color: var(--error-color);
+}
+
+.issue-item.medium .severity {
+    background-color: var(--warning-color-light);
+    color: var(--warning-color);
+}
+
+.issue-item.low .severity {
+    background-color: var(--success-color-light);
+    color: var(--success-color);
+}
+
+.issue-locations {
+    margin: 1rem 0;
+}
+
+.location {
+    background-color: var(--surface-color);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.issue-suggestions {
+    margin-top: 1rem;
+}
+
+.issue-suggestions h5 {
+    color: var(--text-color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.issue-suggestions ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.issue-suggestions li {
+    padding: 0.25rem 0;
+    color: var(--text-color-secondary);
+}
+
+.issue-suggestions li::before {
+    content: "•";
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+} 

@@ -1,0 +1,205 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.metrics-panel {
+  @include mix.panel-base;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  @include mix.flex(row, space-between, center);
+  padding: var(--spacing-md);
+  background-color: var(--surface-background);
+  border-bottom: 1px solid var(--border-color);
+
+  .header-content {
+    @include mix.flex(column);
+    gap: var(--spacing-xxs);
+
+    .title {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--text-color-primary);
+    }
+
+    .description {
+      font-size: var(--font-size-sm);
+      color: var(--text-color-secondary);
+    }
+  }
+
+  .header-actions {
+    @include mix.flex(row, flex-end, center);
+    gap: var(--spacing-sm);
+  }
+}
+
+.metrics-content {
+  flex: 1;
+  overflow: auto;
+  padding: var(--spacing-md);
+}
+
+.metrics-grid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  &.compact {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  &.wide {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  }
+}
+
+.filters-bar {
+  @include mix.flex(row, flex-start, center);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--surface-background);
+  border-bottom: 1px solid var(--border-color);
+
+  .filter-group {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-xs);
+  }
+
+  .filter-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-color-secondary);
+  }
+}
+
+.loading-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+  text-align: center;
+
+  .loading-spinner {
+    color: var(--primary-color);
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
+    animation: spin 1s linear infinite;
+  }
+
+  .loading-text {
+    color: var(--text-color-secondary);
+    font-size: var(--font-size-sm);
+  }
+}
+
+.error-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+  text-align: center;
+
+  .error-icon {
+    font-size: 48px;
+    color: var(--error-color);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .error-title {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-color-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .error-message {
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .error-actions {
+    @include mix.flex(row, center, center);
+    gap: var(--spacing-sm);
+  }
+}
+
+.empty-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+  text-align: center;
+
+  .empty-icon {
+    font-size: 48px;
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .empty-title {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-color-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .empty-message {
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .empty-actions {
+    @include mix.flex(row, center, center);
+    gap: var(--spacing-sm);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .panel-header {
+    padding: var(--spacing-sm);
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    .header-content {
+      .title {
+        font-size: var(--font-size-md);
+      }
+    }
+
+    .header-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .metrics-content {
+    padding: var(--spacing-sm);
+  }
+
+  .metrics-grid {
+    gap: var(--spacing-sm);
+    grid-template-columns: 1fr;
+
+    &.compact,
+    &.wide {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .filters-bar {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .loading-state,
+  .error-state,
+  .empty-state {
+    padding: var(--spacing-lg);
+  }
+}

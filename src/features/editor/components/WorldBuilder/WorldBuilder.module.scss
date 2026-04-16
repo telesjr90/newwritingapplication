@@ -1,0 +1,102 @@
+@import '@/styles/abstracts/variables';
+
+.worldBuilder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 600;
+  }
+}
+
+.content {
+  display: flex;
+  gap: $spacing-lg;
+  padding: $spacing-md;
+  height: calc(100% - 60px);
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.elementList {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.elementCard {
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.elementHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+}
+
+.details {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-md;
+
+  h3 {
+    margin: 0 0 $spacing-md;
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+}
+
+.detailsForm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  label {
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+}
+
+.connections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  background-color: var(--background-secondary);
+  border-radius: $border-radius-md;
+  min-height: 100px;
+}

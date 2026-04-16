@@ -1,0 +1,121 @@
+@use 'sass:color';
+@use '././styles/variables' as vars;
+@use '././styles/mixins' as mix;
+
+.breadcrumb {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  ol {
+    @include mix.flex(row, flex-start, center);
+    list-style: none;
+    margin: 0;
+    padding: vars.$spacing-sm 0;
+    min-width: min-content;
+    white-space: nowrap;
+  }
+}
+
+.item {
+  @include mix.flex(row, flex-start, center);
+  gap: vars.$spacing-xs;
+  color: var(--text-color);
+  font-size: vars.$font-size-sm;
+  max-width: 200px;
+  position: relative;
+
+  .itemContent {
+    @include mix.flex(row, flex-start, center);
+    gap: vars.$spacing-xs;
+    color: var(--text-secondary);
+    transition: all vars.$transition-base;
+    padding: vars.$spacing-xs;
+    border-radius: vars.$border-radius-sm;
+
+    .icon {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .text {
+      @include mix.text-truncate;
+    }
+
+    .metadata {
+      font-size: vars.$font-size-xs;
+      color: var(--text-tertiary);
+      margin-left: vars.$spacing-xs;
+    }
+
+    &[role='button'] {
+      cursor: pointer;
+
+      &:hover {
+        color: vars.$primary-color;
+        background-color: var(--hover-bg);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid vars.$primary-color;
+        outline-offset: 2px;
+        border-radius: vars.$border-radius-sm;
+      }
+    }
+
+    &[aria-current='page'] {
+      color: vars.$primary-color;
+      font-weight: vars.$font-weight-medium;
+      pointer-events: none;
+      background-color: var(--active-bg);
+    }
+  }
+}
+
+.separator {
+  color: var(--text-secondary);
+  width: 16px;
+  height: 16px;
+  margin: 0 vars.$spacing-xs;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+@include mix.mobile {
+  .breadcrumb {
+    display: block;
+    padding: 0 vars.$spacing-sm;
+
+    ol {
+      padding: vars.$spacing-xs 0;
+    }
+  }
+
+  .item {
+    max-width: 150px;
+
+    .itemContent {
+      padding: vars.$spacing-xxs;
+
+      .metadata {
+        display: none;
+      }
+    }
+  }
+
+  .separator {
+    margin: 0 vars.$spacing-xxs;
+    width: 12px;
+    height: 12px;
+  }
+}

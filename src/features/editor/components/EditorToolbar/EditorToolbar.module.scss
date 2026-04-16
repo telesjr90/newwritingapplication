@@ -1,0 +1,146 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: var(--toolbar-background);
+  border-bottom: 1px solid var(--border-color);
+  height: 48px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.leftGroup,
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leftGroup {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.toolbarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+
+  &:hover:not(:disabled) {
+    background-color: var(--button-hover-background);
+    border-color: var(--border-color);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus-ring-color);
+  }
+
+  &.active {
+    background-color: var(--primary-color);
+    color: var(--primary-contrast-text);
+    border-color: var(--primary-color);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  // Tooltip styles
+  &:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--tooltip-background);
+    color: var(--tooltip-text);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 100;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-color);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .toolbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .leftGroup {
+    order: 2;
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .rightGroup {
+    order: 1;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+// Dark theme support
+:global(.dark) {
+  .toolbar {
+    background-color: var(--dark-toolbar-background);
+    border-color: var(--dark-border-color);
+  }
+
+  .toolbarButton {
+    color: var(--dark-text-color);
+
+    &:hover:not(:disabled) {
+      background-color: var(--dark-button-hover-background);
+      border-color: var(--dark-border-color);
+    }
+
+    &.active {
+      background-color: var(--dark-primary-color);
+      color: var(--dark-primary-contrast-text);
+      border-color: var(--dark-primary-color);
+    }
+  }
+
+  .divider {
+    background-color: var(--dark-border-color);
+  }
+}

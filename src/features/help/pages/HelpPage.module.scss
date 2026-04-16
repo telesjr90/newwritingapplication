@@ -1,0 +1,52 @@
+@import '../../../styles/abstracts/variables';
+
+.helpPage {
+  padding: 24px;
+
+  .helpContent {
+    margin-top: 24px;
+  }
+
+  .subsections {
+    margin-top: 16px;
+    padding-left: 16px;
+  }
+
+  .subsection {
+    padding: 16px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.02);
+
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+  }
+
+  :global {
+    .MuiAccordion-root {
+      &:before {
+        display: none;
+      }
+
+      &.Mui-expanded {
+        margin: 16px 0;
+      }
+    }
+
+    .MuiAccordionSummary-root {
+      min-height: 56px;
+
+      &.Mui-expanded {
+        min-height: 56px;
+      }
+    }
+
+    .MuiAccordionSummary-content {
+      margin: 12px 0;
+
+      &.Mui-expanded {
+        margin: 12px 0;
+      }
+    }
+  }
+}

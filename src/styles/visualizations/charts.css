@@ -1,0 +1,83 @@
+.theme-distribution,
+.character-network,
+.sentiment-progression {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.theme-distribution h3,
+.character-network h3,
+.sentiment-progression h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.theme-distribution canvas,
+.character-network canvas,
+.sentiment-progression canvas {
+  border-radius: 4px;
+  background-color: var(--bg-secondary);
+}
+
+/* Tooltip styles */
+.chart-tooltip {
+  position: absolute;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-distribution,
+.character-network,
+.sentiment-progression {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .theme-distribution,
+  .character-network,
+  .sentiment-progression {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .theme-distribution h3,
+  .character-network h3,
+  .sentiment-progression h3 {
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* Theme-specific colors */
+:root {
+  --primary-color-rgb: 33, 150, 243;
+}
+
+:root[class*="dark-theme"] {
+  --primary-color-rgb: 100, 181, 246;
+}

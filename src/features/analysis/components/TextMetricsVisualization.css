@@ -1,0 +1,97 @@
+.text-metrics-visualization {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-metrics-visualization svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.text-metrics-visualization .bar {
+    transition: opacity 0.2s ease;
+}
+
+.text-metrics-visualization .bar:hover {
+    opacity: 0.8;
+}
+
+.text-metrics-visualization .x-axis,
+.text-metrics-visualization .y-axis {
+    font-size: 12px;
+}
+
+.text-metrics-visualization .x-axis path,
+.text-metrics-visualization .y-axis path {
+    stroke: #cbd5e0;
+}
+
+.text-metrics-visualization .x-axis line,
+.text-metrics-visualization .y-axis line {
+    stroke: #e2e8f0;
+}
+
+.text-metrics-visualization .chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    fill: #2d3748;
+}
+
+.text-metrics-visualization .tooltip {
+    position: absolute;
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.text-metrics-visualization .gauge-background {
+    fill: #edf2f7;
+}
+
+.text-metrics-visualization .gauge-fill {
+    fill: #4299e1;
+    transition: all 0.3s ease;
+}
+
+.text-metrics-visualization .gauge-label {
+    font-size: 24px;
+    font-weight: 600;
+    fill: #2d3748;
+}
+
+.text-metrics-visualization .gauge-title {
+    font-size: 14px;
+    fill: #4a5568;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .text-metrics-visualization {
+        padding: 10px;
+    }
+
+    .text-metrics-visualization .chart-title {
+        font-size: 14px;
+    }
+
+    .text-metrics-visualization .x-axis,
+    .text-metrics-visualization .y-axis {
+        font-size: 10px;
+    }
+
+    .text-metrics-visualization .gauge-label {
+        font-size: 20px;
+    }
+
+    .text-metrics-visualization .gauge-title {
+        font-size: 12px;
+    }
+} 

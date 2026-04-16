@@ -1,0 +1,190 @@
+.container {
+  padding: 1.5rem;
+}
+
+.overview {
+  margin-bottom: 2rem;
+}
+
+.card {
+  height: 100%;
+  transition: all 0.2s ease;
+  background-color: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mui-shadows-4);
+  }
+
+  :global {
+    .MuiTypography-subtitle2 {
+      color: var(--mui-palette-text-secondary);
+      opacity: 0.9;
+    }
+
+    .MuiTypography-h6 {
+      color: var(--mui-palette-text-primary);
+      font-weight: 600;
+    }
+
+    .MuiSvgIcon-root {
+      color: var(--mui-palette-primary-main);
+    }
+  }
+}
+
+.chart {
+  height: 100%;
+  min-height: 400px;
+}
+
+.progressBar {
+  margin-top: 0.5rem;
+  height: 8px;
+  background-color: var(--mui-palette-grey-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--mui-palette-primary-main);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.customMetrics {
+  margin-top: 1rem;
+  background-color: var(--mui-palette-background-paper);
+
+  .metric {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 4px;
+    background-color: var(--mui-palette-action-hover);
+  }
+}
+
+// Chart customizations
+:global {
+  .recharts-pie-label-text {
+    font-size: 0.75rem;
+    fill: var(--mui-palette-text-primary);
+  }
+
+  .recharts-cartesian-grid-horizontal line,
+  .recharts-cartesian-grid-vertical line {
+    stroke: var(--mui-palette-divider);
+  }
+
+  .recharts-tooltip {
+    background-color: var(--mui-palette-background-paper) !important;
+    border: 1px solid var(--mui-palette-divider) !important;
+    border-radius: 4px;
+    padding: 0.5rem;
+    box-shadow: var(--mui-shadows-2);
+  }
+
+  .recharts-default-tooltip {
+    background-color: var(--mui-palette-background-paper) !important;
+    border: none !important;
+  }
+}
+
+.statsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.overviewCards {
+  margin-bottom: 0.5rem;
+}
+
+.chartCard {
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background-color: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  :global {
+    .MuiCardHeader-root {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--mui-palette-divider);
+    }
+
+    .MuiCardHeader-title {
+      color: var(--mui-palette-text-primary);
+      font-weight: 600;
+    }
+
+    .MuiCardHeader-subheader {
+      color: var(--mui-palette-text-secondary);
+      opacity: 0.9;
+    }
+
+    .MuiCardContent-root {
+      padding: 1.5rem;
+    }
+
+    .MuiListItem-root {
+      padding: 0.5rem 0;
+    }
+
+    .MuiListItemText-primary {
+      color: var(--mui-palette-text-primary);
+    }
+
+    .MuiListItemText-secondary {
+      color: var(--mui-palette-text-secondary);
+      opacity: 0.9;
+    }
+
+    .MuiLinearProgress-root {
+      margin: 0.5rem 0;
+    }
+
+    .recharts-wrapper {
+      margin: 0 auto;
+    }
+  }
+}
+
+.filterBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 10px;
+  background-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+}
+
+@media (max-width: 600px) {
+  .statsContainer {
+    gap: 1rem;
+  }
+
+  .chartCard {
+    :global {
+      .MuiCardHeader-root {
+        padding: 1rem;
+      }
+
+      .MuiCardContent-root {
+        padding: 1rem;
+      }
+    }
+  }
+}

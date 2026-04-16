@@ -1,0 +1,53 @@
+groups:
+  - name: infrastructure
+    rules:
+      # CPU Usage
+      - record: instance:cpu:usage_rate
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+
+      # Memory Usage
+      - record: instance:memory:usage_rate
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+
+      # Disk Usage
+      - record: instance:disk:usage_rate
+        expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})
+
+      # Network Traffic
+      - record: instance:network:receive_bytes_rate
+        expr: rate(node_network_receive_bytes_total[5m])
+
+      - record: instance:network:transmit_bytes_rate
+        expr: rate(node_network_transmit_bytes_total[5m])
+
+  - name: alerts
+    rules:
+      # High CPU Usage
+      - alert: HighCPUUsage
+        expr: instance:cpu:usage_rate > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: High CPU usage on {{ $labels.instance }}
+          description: CPU usage is above 80% for 5 minutes
+
+      # Memory Saturation
+      - alert: HighMemoryUsage
+        expr: instance:memory:usage_rate > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: High memory usage on {{ $labels.instance }}
+          description: Memory usage is above 85% for 5 minutes
+
+      # Disk Space
+      - alert: DiskSpaceRunningOut
+        expr: instance:disk:usage_rate > 85
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: Disk space running out on {{ $labels.instance }}
+          description: Disk usage is above 85% for 1 hour 

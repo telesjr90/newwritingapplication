@@ -1,0 +1,72 @@
+.editorContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--background-color);
+
+  :global {
+    .monaco-editor {
+      .margin {
+        background-color: var(--background-color);
+      }
+
+      .monaco-editor-background {
+        background-color: var(--background-color);
+      }
+
+      .line-numbers {
+        color: var(--text-color-secondary);
+      }
+
+      .current-line {
+        border: none;
+        background-color: var(--background-hover);
+      }
+
+      .cursor {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .minimap {
+        opacity: 0.6;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+// Dark theme adjustments
+:global([data-theme='dark']) {
+  .editorContainer {
+    border-color: var(--border-color-dark);
+    background-color: var(--background-color-dark);
+
+    :global {
+      .monaco-editor {
+        .margin {
+          background-color: var(--background-color-dark);
+        }
+
+        .monaco-editor-background {
+          background-color: var(--background-color-dark);
+        }
+
+        .line-numbers {
+          color: var(--text-color-secondary-dark);
+        }
+
+        .current-line {
+          background-color: var(--background-hover-dark);
+        }
+      }
+    }
+  }
+}

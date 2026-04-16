@@ -1,0 +1,106 @@
+.focusMode {
+  position: relative;
+  height: 100%;
+  transition: all 0.3s ease-in-out;
+
+  &.active {
+    background-color: var(--background-color);
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 9;
+  transition: all 0.3s ease-in-out;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  padding: 2rem;
+  transition: all 0.3s ease-in-out;
+  height: 100%;
+  overflow-y: auto;
+
+  .active & {
+    background-color: var(--background-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.controls {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+  z-index: 11;
+}
+
+.toggleButton {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--background-hover);
+    border-color: var(--primary-color);
+  }
+
+  .active & {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+
+    &:hover {
+      background-color: var(--primary-hover);
+    }
+  }
+}
+
+// Dark theme adjustments
+:global([data-theme='dark']) {
+  .overlay {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+  .content {
+    .active & {
+      background-color: var(--background-color-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .toggleButton {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-dark);
+    border-color: var(--border-color-dark);
+
+    &:hover {
+      background-color: var(--background-hover-dark);
+      border-color: var(--primary-color);
+    }
+
+    .active & {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+
+      &:hover {
+        background-color: var(--primary-hover);
+      }
+    }
+  }
+}

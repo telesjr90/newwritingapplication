@@ -1,0 +1,127 @@
+type Query {
+  health: Health!
+  analysis(id: ID!): Analysis
+  analyses(status: AnalysisStatus, limit: Int, offset: Int): [Analysis!]!
+  dramaticaAnalysis(id: ID!): DramaticaAnalysis
+  me: User
+}
+
+type Mutation {
+  startAnalysis(input: AnalysisInput!): Analysis!
+  startDramaticaAnalysis(input: DramaticaAnalysisInput!): DramaticaAnalysis!
+  updateUser(input: UpdateUserInput!): User!
+}
+
+type Subscription {
+  analysisProgress(id: ID!): AnalysisProgress!
+  dramaticaAnalysisProgress(id: ID!): DramaticaAnalysisProgress!
+}
+
+type Health {
+  status: String!
+  version: String!
+  uptime: Float!
+}
+
+type Error {
+  code: String!
+  message: String!
+  details: JSON
+}
+
+type Analysis {
+  id: ID!
+  status: AnalysisStatus!
+  result: JSON
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  error: Error
+}
+
+type AnalysisProgress {
+  id: ID!
+  status: AnalysisStatus!
+  progress: Float!
+  message: String
+}
+
+type DramaticaAnalysis {
+  id: ID!
+  characters: [Character!]!
+  throughlines: [Throughline!]!
+  storyPoints: [StoryPoint!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type DramaticaAnalysisProgress {
+  id: ID!
+  status: AnalysisStatus!
+  progress: Float!
+  message: String
+  currentPhase: String
+}
+
+type Character {
+  id: ID!
+  name: String!
+  role: String!
+  description: String
+  traits: [String!]!
+  relationships: [Relationship!]!
+}
+
+type Relationship {
+  id: ID!
+  type: String!
+  targetId: ID!
+  description: String
+}
+
+type Throughline {
+  id: ID!
+  type: String!
+  description: String!
+  characters: [Character!]!
+  storyPoints: [StoryPoint!]!
+}
+
+type StoryPoint {
+  id: ID!
+  type: String!
+  description: String!
+  characters: [Character!]!
+  throughline: Throughline!
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  preferences: JSON
+}
+
+input AnalysisInput {
+  content: String!
+  options: JSON
+}
+
+input DramaticaAnalysisInput {
+  content: String!
+  options: JSON
+}
+
+input UpdateUserInput {
+  name: String
+  preferences: JSON
+}
+
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+scalar DateTime
+scalar JSON 

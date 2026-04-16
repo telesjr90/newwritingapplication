@@ -1,0 +1,270 @@
+{
+  "domains": {
+    "universe": {
+      "description": "Fixed external situations that characters must deal with",
+      "characteristics": [
+        "Fixed state",
+        "External",
+        "Situational",
+        "Environmental"
+      ],
+      "examples": [
+        "Being trapped in a location",
+        "Natural disasters",
+        "Social status",
+        "Physical limitations"
+      ]
+    },
+    "physics": {
+      "description": "Dynamic external activities and processes",
+      "characteristics": [
+        "Dynamic",
+        "External",
+        "Activity-based",
+        "Process-oriented"
+      ],
+      "examples": [
+        "Chase sequences",
+        "Physical conflicts",
+        "Learning new skills",
+        "Building or creating"
+      ]
+    },
+    "psychology": {
+      "description": "Dynamic internal attitudes and thought processes",
+      "characteristics": [
+        "Dynamic",
+        "Internal",
+        "Attitude-based",
+        "Emotional"
+      ],
+      "examples": [
+        "Character growth",
+        "Emotional struggles",
+        "Changing perspectives",
+        "Internal conflicts"
+      ]
+    },
+    "mind": {
+      "description": "Fixed internal states of consciousness",
+      "characteristics": [
+        "Fixed state",
+        "Internal",
+        "Knowledge-based",
+        "Conceptual"
+      ],
+      "examples": [
+        "Core beliefs",
+        "Memories",
+        "Fixed mindsets",
+        "Inherent traits"
+      ]
+    }
+  },
+  "archetypes": {
+    "protagonist": {
+      "description": "The main character who drives the story forward",
+      "traits": [
+        "Determined",
+        "Active",
+        "Growth-oriented",
+        "Goal-driven"
+      ],
+      "functions": [
+        "Drive the story",
+        "Pursue the goal",
+        "Face obstacles",
+        "Make key decisions"
+      ],
+      "relationships": {
+        "antagonist": "Direct opposition",
+        "guardian": "Guidance and support",
+        "contagonist": "Temptation and hindrance"
+      }
+    },
+    "antagonist": {
+      "description": "The character who opposes the protagonist's goals",
+      "traits": [
+        "Opposing",
+        "Determined",
+        "Conflicting",
+        "Resistant"
+      ],
+      "functions": [
+        "Create conflict",
+        "Block progress",
+        "Challenge beliefs",
+        "Force growth"
+      ],
+      "relationships": {
+        "protagonist": "Direct opposition",
+        "contagonist": "Alliance in conflict",
+        "skeptic": "Reinforcement of doubt"
+      }
+    }
+  },
+  "themes": {
+    "trust": {
+      "description": "Exploring the nature of trust and its impact on relationships",
+      "variations": [
+        "Self-trust",
+        "Trust in others",
+        "Institutional trust",
+        "Blind trust"
+      ],
+      "counterpoints": [
+        "Betrayal",
+        "Suspicion",
+        "Skepticism",
+        "Paranoia"
+      ],
+      "examples": [
+        "Building trust after betrayal",
+        "Learning to trust oneself",
+        "Overcoming paranoia",
+        "Rebuilding broken trust"
+      ]
+    },
+    "change": {
+      "description": "Dealing with transformation and adaptation",
+      "variations": [
+        "Personal growth",
+        "Social change",
+        "Environmental change",
+        "Forced adaptation"
+      ],
+      "counterpoints": [
+        "Stagnation",
+        "Resistance",
+        "Tradition",
+        "Stability"
+      ],
+      "examples": [
+        "Coming of age",
+        "Social revolution",
+        "Adaptation to loss",
+        "Personal transformation"
+      ]
+    }
+  },
+  "patterns": {
+    "goals": {
+      "obtaining": {
+        "description": "Pursuing and acquiring something tangible or intangible",
+        "indicators": [
+          "Search",
+          "Quest",
+          "Hunt",
+          "Acquisition"
+        ],
+        "components": {
+          "requirements": [
+            "Identify the target",
+            "Develop necessary skills",
+            "Gather resources",
+            "Create a plan"
+          ],
+          "consequences": [
+            "Loss of current possessions",
+            "Changed relationships",
+            "New responsibilities",
+            "Altered status"
+          ],
+          "costs": [
+            "Time investment",
+            "Resource expenditure",
+            "Personal sacrifice",
+            "Relationship strain"
+          ],
+          "dividends": [
+            "Enhanced capabilities",
+            "New opportunities",
+            "Improved status",
+            "Personal growth"
+          ]
+        }
+      },
+      "becoming": {
+        "description": "Transforming into something new or different",
+        "indicators": [
+          "Change",
+          "Growth",
+          "Evolution",
+          "Development"
+        ],
+        "components": {
+          "requirements": [
+            "Self-awareness",
+            "Willingness to change",
+            "Support system",
+            "Clear vision"
+          ],
+          "consequences": [
+            "Identity shift",
+            "Relationship changes",
+            "New challenges",
+            "Lost connections"
+          ],
+          "costs": [
+            "Comfort zone",
+            "Old identity",
+            "Familiar patterns",
+            "Existing relationships"
+          ],
+          "dividends": [
+            "New capabilities",
+            "Fresh perspective",
+            "Enhanced understanding",
+            "Greater potential"
+          ]
+        }
+      }
+    },
+    "throughlines": [
+      "Main Character",
+      "Impact Character",
+      "Overall Story",
+      "Subjective Story"
+    ],
+    "journeys": {
+      "heroic": {
+        "stages": [
+          "Call to Adventure",
+          "Refusal of the Call",
+          "Meeting the Mentor",
+          "Crossing the Threshold",
+          "Tests and Allies",
+          "Approach to the Inmost Cave",
+          "Ordeal",
+          "Reward",
+          "The Road Back",
+          "Resurrection",
+          "Return with the Elixir"
+        ],
+        "signposts": [
+          "Departure",
+          "Initiation",
+          "Challenge",
+          "Return"
+        ]
+      },
+      "transformation": {
+        "stages": [
+          "Status Quo",
+          "Disruption",
+          "Resistance",
+          "Exploration",
+          "Adaptation",
+          "Integration",
+          "New Normal"
+        ],
+        "signposts": [
+          "Beginning",
+          "Crisis",
+          "Struggle",
+          "Resolution"
+        ]
+      }
+    }
+  }
+} 

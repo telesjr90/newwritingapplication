@@ -1,0 +1,16 @@
+{
+  "plotPoints": [
+    {
+      "id": "plot-1",
+      "title": "Introduction",
+      "description": "The story begins",
+      "sequence": 1
+    },
+    {
+      "id": "plot-2",
+      "title": "Rising Action",
+      "description": "Conflict develops",
+      "sequence": 2
+    }
+  ]
+}

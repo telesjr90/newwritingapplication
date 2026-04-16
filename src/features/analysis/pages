@@ -1,0 +1,63 @@
+@use '@styles/mixins';
+@use '@styles/variables';
+
+.beliefSystemAnalysis {
+  @include mixins.flex(column);
+  height: 100%;
+  background-color: var(--bg-primary);
+}
+
+.header {
+  @include mixins.flex(column);
+  padding: variables.$spacing-lg;
+  background-color: var(--bg-secondary);
+  border-bottom: variables.$border-width solid var(--border-color);
+
+  h1 {
+    @include mixins.heading-1;
+    margin: 0 0 variables.$spacing-sm;
+    color: var(--text-primary);
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: variables.$font-size-md;
+  }
+}
+
+.content {
+  flex: 1;
+  padding: variables.$spacing-lg;
+  overflow-y: auto;
+  @include mixins.scrollbar;
+}
+
+.loading {
+  @include mixins.flex(column, center, center);
+  height: 100%;
+  gap: variables.$spacing-md;
+  color: var(--text-secondary);
+
+  p {
+    font-size: variables.$font-size-md;
+  }
+}
+
+.error {
+  @include mixins.flex(column, center, center);
+  height: 100%;
+  text-align: center;
+  padding: variables.$spacing-xl;
+
+  h2 {
+    @include mixins.heading-2;
+    color: var(--error-color);
+    margin-bottom: variables.$spacing-sm;
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: variables.$font-size-md;
+    max-width: 400px;
+  }
+}

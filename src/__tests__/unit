@@ -1,0 +1,45 @@
+import { act, renderHook } from '@testing-library/react';
+import { LoadingProvider, useLoading } from '../../contexts/LoadingContext';
+
+describe('LoadingContext', () => {
+  it('manages loading state correctly', () => {
+    const { result } = renderHook(() => useLoading(), {
+      wrapper: LoadingProvider,
+    });
+
+    expect(result.current.isLoading('test')).toBe(false);
+
+    act(() => {
+      result.current.startLoading('test');
+    });
+
+    expect(result.current.isLoading('test')).toBe(true);
+
+    act(() => {
+      result.current.stopLoading('test');
+    });
+
+    expect(result.current.isLoading('test')).toBe(false);
+  });
+
+  it('handles multiple loading states independently', () => {
+    const { result } = renderHook(() => useLoading(), {
+      wrapper: LoadingProvider,
+    });
+
+    act(() => {
+      result.current.startLoading('test1');
+      result.current.startLoading('test2');
+    });
+
+    expect(result.current.isLoading('test1')).toBe(true);
+    expect(result.current.isLoading('test2')).toBe(true);
+
+    act(() => {
+      result.current.stopLoading('test1');
+    });
+
+    expect(result.current.isLoading('test1')).toBe(false);
+    expect(result.current.isLoading('test2')).toBe(true);
+  });
+});

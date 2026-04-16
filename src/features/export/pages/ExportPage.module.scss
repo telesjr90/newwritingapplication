@@ -1,0 +1,25 @@
+@import '../../../styles/abstracts/variables';
+
+.exportPage {
+  padding: 24px;
+
+  .exportOptions {
+    margin-top: 24px;
+  }
+
+  .exportOption {
+    padding: 16px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+  }
+}

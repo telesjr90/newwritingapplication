@@ -1,0 +1,128 @@
+.characterDetail {
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 24px;
+}
+
+.section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin: 0 0 12px;
+}
+
+.sectionContent {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a5568;
+  margin: 0;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trait {
+  background: #f7fafc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: help;
+
+  &:hover {
+    background: #edf2f7;
+  }
+}
+
+.traitCategory {
+  color: #718096;
+  margin-right: 4px;
+}
+
+.traitValue {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.relationships {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.relationship {
+  padding: 16px;
+  background: #f7fafc;
+  border-radius: 6px;
+}
+
+.relationshipName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin: 0 0 8px;
+}
+
+.relationshipDescription {
+  font-size: 14px;
+  color: #4a5568;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.arcs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.arc {
+  padding: 16px;
+  background: #f7fafc;
+  border-radius: 6px;
+}
+
+.arcName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin: 0 0 8px;
+}
+
+.arcDescription {
+  font-size: 14px;
+  color: #4a5568;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.arcProgress {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: #4299e1;
+  transition: width 0.3s ease;
+}

@@ -1,0 +1,23 @@
+.contentArea {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+  background-color: var(--background-primary);
+
+  .editor {
+    min-height: 100%;
+    outline: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-primary);
+
+    &[contenteditable="false"] {
+      cursor: default;
+      user-select: text;
+      background-color: var(--background-disabled);
+    }
+  }
+}

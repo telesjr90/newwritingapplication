@@ -1,0 +1,37 @@
+.error-boundary {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+
+  .error-content {
+    padding: var(--spacing-4);
+
+    h2 {
+      margin: 0 0 var(--spacing-3);
+      color: var(--error);
+    }
+
+    .error-message {
+      margin-bottom: var(--spacing-3);
+    }
+
+    .error-details {
+      margin-top: var(--spacing-3);
+      padding: var(--spacing-2);
+      background: var(--background-paper);
+      border-radius: var(--border-radius);
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+
+    .actions {
+      margin-top: var(--spacing-3);
+      display: flex;
+      gap: var(--spacing-2);
+    }
+  }
+}

@@ -1,0 +1,179 @@
+.container {
+  padding: 1.5rem;
+  background-color: var(--mui-palette-background-default);
+}
+
+.phaseCard {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: var(--mui-palette-background-paper);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  border: 1px solid var(--mui-palette-divider);
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--mui-palette-action-hover);
+  }
+}
+
+.phaseProgress {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+
+  .phaseCount {
+    position: absolute;
+    font-weight: 500;
+  }
+}
+
+.heatmap {
+  margin: 1.5rem 0;
+  padding: 0.5rem;
+  overflow-x: auto;
+  border-radius: 8px;
+
+  :global {
+    .react-calendar-heatmap {
+      .color-empty {
+        fill: var(--mui-palette-action-hover);
+      }
+
+      .color-scale-1 {
+        fill: var(--mui-palette-primary-100);
+      }
+
+      .color-scale-2 {
+        fill: var(--mui-palette-primary-200);
+      }
+
+      .color-scale-3 {
+        fill: var(--mui-palette-primary-300);
+      }
+
+      .color-scale-4 {
+        fill: var(--mui-palette-primary-400);
+      }
+
+      text {
+        fill: var(--mui-palette-text-secondary);
+        font-size: 0.75rem;
+        font-family: var(--mui-typography-fontFamily);
+      }
+
+      rect {
+        rx: 2;
+        ry: 2;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+          filter: brightness(0.9);
+        }
+      }
+    }
+  }
+}
+
+// Calendar heatmap customization
+:global {
+  .react-calendar-heatmap {
+    .color-empty {
+      fill: var(--mui-palette-action-hover);
+    }
+
+    .color-scale-1 {
+      fill: var(--mui-palette-primary-100);
+    }
+
+    .color-scale-2 {
+      fill: var(--mui-palette-primary-200);
+    }
+
+    .color-scale-3 {
+      fill: var(--mui-palette-primary-300);
+    }
+
+    .color-scale-4 {
+      fill: var(--mui-palette-primary-400);
+    }
+
+    text {
+      fill: var(--mui-palette-text-secondary);
+      font-size: 0.75rem;
+    }
+  }
+
+  // Recharts customization
+  .recharts-cartesian-grid-horizontal line,
+  .recharts-cartesian-grid-vertical line {
+    stroke: var(--mui-palette-divider);
+  }
+
+  .recharts-tooltip-wrapper {
+    background-color: var(--mui-palette-background-paper) !important;
+    border: 1px solid var(--mui-palette-divider) !important;
+    border-radius: 4px;
+    box-shadow: var(--mui-shadows-2);
+  }
+
+  .recharts-default-tooltip {
+    background-color: var(--mui-palette-background-paper) !important;
+    border: none !important;
+    padding: 0.5rem !important;
+
+    .recharts-tooltip-label {
+      color: var(--mui-palette-text-primary);
+    }
+
+    .recharts-tooltip-item {
+      color: var(--mui-palette-text-secondary);
+      padding: 0.25rem 0;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .phaseCard {
+    padding: 1rem;
+  }
+
+  .heatmap {
+    margin: 0.5rem 0;
+
+    :global {
+      .react-calendar-heatmap {
+        font-size: 0.625rem;
+      }
+    }
+  }
+}
+
+// Dark mode adjustments
+:global(.dark-mode) {
+  .phaseCard {
+    background-color: var(--mui-palette-background-paper);
+    border-color: var(--mui-palette-divider);
+  }
+
+  .heatmap {
+    :global {
+      .react-calendar-heatmap {
+        .color-empty {
+          fill: var(--mui-palette-action-hover);
+        }
+
+        text {
+          fill: var(--mui-palette-text-secondary);
+        }
+      }
+    }
+  }
+}

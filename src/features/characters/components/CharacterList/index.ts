@@ -1,0 +1,2 @@
+export { CharacterList } from './CharacterList';
+

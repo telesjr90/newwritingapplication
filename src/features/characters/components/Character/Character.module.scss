@@ -1,0 +1,116 @@
+.character {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--background-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+
+    h2 {
+      margin: 0;
+      font-size: var(--font-size-xl);
+      color: var(--text-primary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+
+      .deleteButton {
+        padding: 0.5rem 1rem;
+        background-color: var(--background-error);
+        color: var(--text-on-error);
+        border: none;
+        border-radius: var(--border-radius-sm);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: var(--background-error-dark);
+        }
+      }
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+          font-size: var(--font-size-sm);
+          color: var(--text-secondary);
+        }
+
+        input,
+        select,
+        textarea {
+          padding: 0.5rem;
+          background-color: var(--background-secondary);
+          border: 1px solid var(--border-color);
+          border-radius: var(--border-radius-sm);
+          color: var(--text-primary);
+          font-size: var(--font-size-base);
+
+          &:focus {
+            outline: none;
+            border-color: var(--primary-color);
+          }
+        }
+
+        textarea {
+          min-height: 100px;
+          resize: vertical;
+        }
+      }
+    }
+
+    .relationships,
+    .arcs {
+      h3 {
+        margin: 0 0 1rem;
+        font-size: var(--font-size-lg);
+        color: var(--text-primary);
+      }
+    }
+  }
+}
+
+.loading,
+.error,
+.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: 2rem;
+  background-color: var(--background-secondary);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+}
+
+.error {
+  color: var(--text-error);
+}
+
+.empty {
+  color: var(--text-secondary);
+}

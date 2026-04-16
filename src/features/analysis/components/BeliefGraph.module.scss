@@ -1,0 +1,46 @@
+.container {
+  @include mix.card-base;
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.graph {
+  width: 100%;
+  height: 500px;
+  background-color: var(--surface-background);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+.node {
+  fill: var(--primary-color);
+  stroke: var(--surface-border);
+  stroke-width: 2;
+  cursor: pointer;
+
+  &:hover {
+    fill: var(--primary-color-dark);
+  }
+}
+
+.link {
+  stroke: var(--surface-border);
+  stroke-width: 1;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  padding: var(--spacing-sm);
+  background-color: var(--surface-background);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  pointer-events: none;
+  z-index: 1000;
+}

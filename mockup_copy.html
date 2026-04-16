@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing Assistant - Comprehensive Interface</title>
+    <style>
+      /* CSS Variables for Theming */
+      :root {
+        --primary-color: #3b82f6;
+        --secondary-color: #2563eb;
+        --background-color: #ffffff;
+        --text-color: #1f2937;
+        --border-color: #e5e7eb;
+        --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --sidebar-width: 200px;
+        --analysis-width: 200px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        color: var(--text-color);
+      }
+
+      /* Header */
+      .top-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+        background-color: #f8f9fa;
+      }
+
+      .project-title {
+        font-weight: 500;
+      }
+
+      .header-controls {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      /* Main Layout */
+      .container {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Resize Handles */
+      .resize-handle {
+        width: 4px;
+        background-color: transparent;
+        cursor: col-resize;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 100;
+        transition: background-color 0.2s;
+      }
+
+      .resize-handle:hover {
+        background-color: var(--primary-color);
+      }
+
+      .resize-handle.left {
+        left: var(--sidebar-width);
+        transform: translateX(-50%);
+      }
+
+      .resize-handle.right {
+        right: var(--analysis-width);
+        transform: translateX(50%);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: var(--sidebar-width);
+        background-color: #f9fafb;
+        border-right: 1px solid var(--border-color);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        overflow-y: auto;
+        flex-shrink: 0;
+        position: relative;
+        resize: horizontal;
+        overflow: auto;
+        min-width: 250px;
+        max-width: 400px;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+
+      .sidebar-item:hover {
+        background-color: #f3f4f6;
+      }
+
+      .sidebar-item.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-width: 300px;
+      }
+
+      .editor-toolbar {
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid var(--border-color);
+        align-items: center;
+      }
+
+      .toolbar-button {
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .toolbar-button:hover {
+        background-color: #f3f4f6;
+        border-color: #d1d5db;
+      }
+
+      .editor-content {
+        flex: 1;
+        padding: 1rem;
+        overflow-y: auto;
+      }
+
+      /* Analysis Panel */
+      .analysis-panel {
+        width: var(--analysis-width);
+        border-left: 1px solid var(--border-color);
+        background-color: #f9fafb;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        position: relative;
+        resize: horizontal;
+        overflow: auto;
+        min-width: 300px;
+        max-width: 400px;
+      }
+
+      .analysis-tabs {
+        display: flex;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.5rem;
+        gap: 0.5rem;
+      }
+
+      .tab-button {
+        padding: 0.25rem 0.5rem;
+        border: none;
+        background: none;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.2s;
+      }
+
+      .tab-button:hover {
+        background-color: #f3f4f6;
+      }
+
+      .tab-button.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .analysis-content {
+        padding: 1rem;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      /* Status Bar */
+      .status-bar {
+        padding: 0.5rem 1rem;
+        background-color: #f8f9fa;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.875rem;
+      }
+
+      /* Page-specific styles */
+      .page {
+        display: none;
+        height: 100%;
+      }
+
+      .page.active {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Form Elements */
+      input,
+      textarea,
+      select {
+        padding: 0.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-family: var(--font-sans);
+      }
+
+      button {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      button:hover {
+        background-color: #f3f4f6;
+      }
+
+      /* Progress Bars */
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background-color: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+
+      /* Grid Layout */
+      .grid {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .grid-2-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* Cards */
+      .card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+      }
+
+      /* Focus Mode */
+      .focus-mode {
+        background-color: #1a1a1a;
+        color: #ffffff;
+        padding: 2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .sidebar,
+        .analysis-panel {
+          display: none;
+        }
+
+        .main-content {
+          width: 100%;
+        }
+      }
+
+      /* Plot Outline Specific Styles */
+      .plot-structure {
+        padding: 1rem;
+      }
+
+      .plot-point {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+
+      .plot-details {
+        margin-top: 1rem;
+      }
+
+      .detail-item {
+        margin: 0.5rem 0;
+      }
+
+      .detail-item label {
+        display: inline-block;
+        width: 80px;
+        font-weight: 500;
+      }
+
+      .detail-item input,
+      .detail-item textarea {
+        width: calc(100% - 90px);
+      }
+
+      .detail-item textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      /* Character Management Specific Styles */
+      .character-layout {
+        display: flex;
+        height: 100%;
+      }
+
+      .character-list {
+        width: 250px;
+        border-right: 1px solid var(--border-color);
+        overflow-y: auto;
+        padding: 1rem;
+      }
+
+      .character-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .character-group h3 {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .character-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-bottom: 0.25rem;
+      }
+
+      .character-item:hover {
+        background-color: #f3f4f6;
+      }
+
+      .character-item.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .character-role {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+
+      .character-item.active .character-role {
+        color: #e5e7eb;
+      }
+
+      .character-details {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .character-tabs {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .character-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+
+      .character-form {
+        max-width: 800px;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        flex: 1;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+      }
+
+      /* Location Management Specific Styles */
+      .location-layout {
+        display: flex;
+        height: 100%;
+      }
+
+      .location-list {
+        width: 250px;
+        border-right: 1px solid var(--border-color);
+        overflow-y: auto;
+        padding: 1rem;
+      }
+
+      .location-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .location-group h3 {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .location-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-bottom: 0.25rem;
+      }
+
+      .location-item:hover {
+        background-color: #f3f4f6;
+      }
+
+      .location-item.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .location-type {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+
+      .location-item.active .location-type {
+        color: #e5e7eb;
+      }
+
+      .location-details {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .location-tabs {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .location-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+
+      .location-form {
+        max-width: 800px;
+      }
+
+      .feature-list,
+      .connection-list {
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 0.5rem;
+      }
+
+      .feature-item,
+      .connection-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .connection-type {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-left: auto;
+      }
+
+      .remove-btn {
+        padding: 0 0.5rem;
+        border: none;
+        background: none;
+        color: #ef4444;
+        cursor: pointer;
+      }
+
+      .add-feature-btn,
+      .add-connection-btn {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px dashed var(--border-color);
+        background: none;
+        color: var(--primary-color);
+        margin-top: 0.5rem;
+      }
+
+      /* Timeline View Specific Styles */
+      .timeline-layout {
+        display: flex;
+        height: 100%;
+      }
+
+      .timeline-sidebar {
+        width: 250px;
+        border-right: 1px solid var(--border-color);
+        padding: 1rem;
+        background-color: #f9fafb;
+      }
+
+      .timeline-filters,
+      .timeline-sort {
+        margin-bottom: 1.5rem;
+      }
+
+      .timeline-filters h3,
+      .timeline-sort h3 {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .checkbox-label,
+      .radio-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+      }
+
+      .timeline-content {
+        flex: 1;
+        padding: 1rem;
+        overflow-y: auto;
+      }
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .timeline-view-controls {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .view-btn {
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background: white;
+      }
+
+      .view-btn.active {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .timeline-visualization {
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .timeline-seasons {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+
+      .season {
+        font-weight: 500;
+        color: #6b7280;
+      }
+
+      .timeline-events {
+        position: relative;
+        padding: 2rem 0;
+      }
+
+      .timeline-line {
+        position: relative;
+        height: 2px;
+        background-color: var(--border-color);
+      }
+
+      .timeline-point {
+        position: absolute;
+        transform: translateX(-50%);
+      }
+
+      .event-marker {
+        width: 12px;
+        height: 12px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        margin-bottom: 0.5rem;
+      }
+
+      .event-label {
+        font-size: 0.875rem;
+        white-space: nowrap;
+        transform: translateX(-50%);
+      }
+
+      .event-details {
+        background-color: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+      }
+
+      .btn-secondary {
+        background-color: white;
+        border: 1px solid var(--border-color);
+      }
+
+      /* Analysis Dashboard Specific Styles */
+      .analysis-dashboard {
+        padding: 1.5rem;
+        overflow-y: auto;
+      }
+
+      .dashboard-header {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .overall-score {
+        text-align: center;
+      }
+
+      .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 8px solid var(--primary-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+
+      .score-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .score-label {
+        font-size: 1rem;
+        color: #6b7280;
+      }
+
+      .quick-stats {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-item label {
+        display: block;
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-item span {
+        font-size: 1.25rem;
+        font-weight: 500;
+      }
+
+      .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .analysis-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .analysis-card h3 {
+        margin-bottom: 1rem;
+      }
+
+      .percentage {
+        display: inline-block;
+        margin: 0.5rem 0;
+        font-weight: 500;
+      }
+
+      .analysis-details {
+        list-style: none;
+        margin-top: 1rem;
+        color: #6b7280;
+      }
+
+      .analysis-details li {
+        margin-bottom: 0.25rem;
+      }
+
+      .change-list {
+        list-style: none;
+      }
+
+      .change-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .change-icon {
+        font-weight: bold;
+      }
+
+      .change-item.improved .change-icon {
+        color: #10b981;
+      }
+
+      .change-item.declined .change-icon {
+        color: #ef4444;
+      }
+
+      .change-item.neutral .change-icon {
+        color: #6b7280;
+      }
+
+      /* Settings Page Specific Styles */
+      .settings-layout {
+        display: flex;
+        height: 100%;
+      }
+
+      .settings-sidebar {
+        width: 250px;
+        border-right: 1px solid var(--border-color);
+        background-color: #f9fafb;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .settings-nav {
+        flex: 1;
+        padding: 1rem;
+      }
+
+      .settings-nav-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border: none;
+        border-radius: 4px;
+        background: none;
+        cursor: pointer;
+      }
+
+      .settings-nav-item:hover {
+        background-color: #f3f4f6;
+      }
+
+      .settings-nav-item.active {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .account-info {
+        padding: 1rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .account-details {
+        margin-top: 0.5rem;
+      }
+
+      .plan-info {
+        margin-bottom: 1rem;
+      }
+
+      .plan-label {
+        display: block;
+        font-weight: 500;
+      }
+
+      .plan-expiry {
+        display: block;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .settings-content {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
+      }
+
+      .settings-section {
+        max-width: 800px;
+      }
+
+      .settings-group {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .settings-group:last-child {
+        border-bottom: none;
+      }
+
+      .setting-item {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .setting-item label {
+        width: 150px;
+        flex-shrink: 0;
+      }
+
+      .setting-item select,
+      .setting-item input[type='number'] {
+        width: 200px;
+      }
+
+      .font-size-control {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .font-size-control input {
+        width: 80px;
+      }
+
+      /* Resizable Panels */
+      .sidebar {
+        position: relative;
+        resize: horizontal;
+        overflow: auto;
+        min-width: 250px;
+        max-width: 400px;
+      }
+
+      .analysis-panel {
+        position: relative;
+        resize: horizontal;
+        overflow: auto;
+        min-width: 300px;
+        max-width: 400px;
+      }
+
+      /* Connections Specific Styles */
+      .connections-view {
+        padding: 1rem;
+      }
+
+      .connections-section {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .connections-section:last-child {
+        border-bottom: none;
+      }
+
+      .development-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .relationship-map {
+        margin-top: 0.5rem;
+      }
+
+      .relationship-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+        font-size: 0.875rem;
+      }
+
+      .relationship-type {
+        color: #6b7280;
+      }
+
+      .dialog-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .arc-timeline {
+        margin-top: 1rem;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .arc-timeline::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--border-color);
+        z-index: 0;
+      }
+
+      .arc-point {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .arc-marker {
+        background-color: white;
+        padding: 0 0.25rem;
+        color: var(--primary-color);
+      }
+
+      .arc-point.active .arc-marker {
+        color: var(--primary-color);
+        font-size: 1.2em;
+      }
+
+      .arc-label {
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+      }
+
+      .motivation-list {
+        margin-top: 0.5rem;
+      }
+
+      .motivation-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+        font-size: 0.875rem;
+      }
+
+      .motivation-label {
+        color: #6b7280;
+      }
+
+      .interaction-chart {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
+        height: 150px;
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+      }
+
+      .chart-bar {
+        width: 40px;
+        background-color: var(--primary-color);
+        position: relative;
+        transition: height 0.3s ease;
+      }
+
+      .chart-label {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      /* Update project dropdown styles */
+      .project-select {
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem;
+        background: none;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: inherit;
+      }
+
+      .project-dropdown {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      .project-dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+      }
+
+      .project-dropdown.active .project-dropdown-content {
+        display: block !important;
+      }
+
+      .project-option {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        color: var(--text-color);
+      }
+
+      .project-option:hover {
+        background-color: #f3f4f6;
+      }
+
+      /* Update the sidebar item containing the dropdown */
+      .sidebar-item .project-dropdown {
+        flex: 1;
+      }
+
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+      }
+
+      .modal.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 500px;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="project-title">Project: Epic Fantasy Novel Ch.3</div>
+      <div class="header-controls">
+        <span>Auto-saving... ✓</span>
+        <button>Theme: 🌙/☀️</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="resize-handle left"></div>
+      <div class="resize-handle right"></div>
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-item active">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📁</span>
+          <div class="project-dropdown">
+            <button class="project-select">Select Project ▼</button>
+            <div class="project-dropdown-content">
+              <div class="project-option" data-action="new">New Project</div>
+              <div class="project-option" data-action="load">
+                Harry Potter - Sorcerer's Stone
+              </div>
+              <div class="project-option" data-action="load">
+                Lord of The Rings
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-item">
+          <span>📝</span>
+          <span>Editor</span>
+        </div>
+        <div class="sidebar-item">
+          <span>○</span>
+          <span>Recent</span>
+        </div>
+        <div class="sidebar-item">
+          <span>★</span>
+          <span>Favorites</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📋</span>
+          <span>Plot Outline</span>
+        </div>
+        <div class="sidebar-item">
+          <span>👥</span>
+          <span>Characters</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📍</span>
+          <span>Locations</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📅</span>
+          <span>Timeline</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📊</span>
+          <span>Analysis</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📑</span>
+          <span>Chapters</span>
+        </div>
+        <div class="sidebar-item">
+          <span>🔍</span>
+          <span>Search/Nav</span>
+        </div>
+        <div class="sidebar-item">
+          <span>⚙️</span>
+          <span>Settings</span>
+        </div>
+        <div class="sidebar-item">
+          <span>📥</span>
+          <span>Export/Import</span>
+        </div>
+        <div class="sidebar-item">
+          <span>❓</span>
+          <span>Help/Docs</span>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">New Project</button>
+            <button class="toolbar-button">Import</button>
+            <button class="toolbar-button">Export</button>
+            <button class="toolbar-button">Settings</button>
+          </div>
+          <div class="dashboard-content">
+            <div class="dashboard-section">
+              <h2>Recent Projects</h2>
+              <div class="project-grid">
+                <div class="project-card">
+                  <h3>Epic Fantasy Novel Ch.3</h3>
+                  <div class="project-meta">
+                    <span>Last edited: 2 hours ago</span>
+                    <span>12,340 words</span>
+                  </div>
+                  <div class="project-progress">
+                    <div class="progress-bar">
+                      <div class="progress-bar-fill" style="width: 65%"></div>
+                    </div>
+                    <span>65% complete</span>
+                  </div>
+                </div>
+                <div class="project-card">
+                  <h3>Short Story Collection</h3>
+                  <div class="project-meta">
+                    <span>Last edited: Yesterday</span>
+                    <span>8,120 words</span>
+                  </div>
+                  <div class="project-progress">
+                    <div class="progress-bar">
+                      <div class="progress-bar-fill" style="width: 40%"></div>
+                    </div>
+                    <span>40% complete</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-section">
+              <h2>Quick Stats</h2>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-label">Total Projects</span>
+                  <span class="stat-value">5</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Words Written</span>
+                  <span class="stat-value">45,230</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Hours Writing</span>
+                  <span class="stat-value">128</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Chapters Complete</span>
+                  <span class="stat-value">12</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-section">
+              <h2>Recent Activity</h2>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <span class="activity-icon">📝</span>
+                  <div class="activity-details">
+                    <span class="activity-title">Edited Chapter 3</span>
+                    <span class="activity-time">2 hours ago</span>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="activity-icon">👥</span>
+                  <div class="activity-details">
+                    <span class="activity-title"
+                      >Added new character: Sarah</span
+                    >
+                    <span class="activity-time">Yesterday</span>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="activity-icon">📊</span>
+                  <div class="activity-details">
+                    <span class="activity-title"
+                      >Generated analysis report</span
+                    >
+                    <span class="activity-time">2 days ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor Page -->
+        <div class="page" id="editor-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">Bold</button>
+            <button class="toolbar-button">Italic</button>
+            <button class="toolbar-button">Heading</button>
+            <button class="toolbar-button">List</button>
+            <button class="toolbar-button">Focus Mode</button>
+            <button class="toolbar-button">Font Size</button>
+          </div>
+
+          <div class="editor-content" contenteditable="true">
+            <p>Start writing your content here...</p>
+          </div>
+        </div>
+
+        <!-- Plot Outline Page -->
+        <div class="page" id="plot-outline-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">Add Scene</button>
+            <button class="toolbar-button">Move Up</button>
+            <button class="toolbar-button">Move Down</button>
+            <button class="toolbar-button">Edit</button>
+            <button class="toolbar-button">Delete</button>
+          </div>
+          <div class="editor-content">
+            <div class="plot-structure">
+              <h2>Act 1: The Beginning</h2>
+              <div class="plot-point">
+                <h3>Opening Scene</h3>
+                <div class="plot-details">
+                  <div class="detail-item">
+                    <label>Hook:</label>
+                    <input type="text" placeholder="Enter hook..." />
+                  </div>
+                  <div class="detail-item">
+                    <label>Goal:</label>
+                    <input type="text" placeholder="Enter goal..." />
+                  </div>
+                </div>
+              </div>
+              <div class="plot-point">
+                <h3>Inciting Incident</h3>
+                <div class="plot-details">
+                  <div class="detail-item">
+                    <label>Event:</label>
+                    <input type="text" placeholder="Enter event..." />
+                  </div>
+                  <div class="detail-item">
+                    <label>Impact:</label>
+                    <input type="text" placeholder="Enter impact..." />
+                  </div>
+                </div>
+              </div>
+              <div class="plot-point">
+                <h3>First Plot Point</h3>
+                <div class="plot-details">
+                  <div class="detail-item">
+                    <textarea
+                      placeholder="Describe the first plot point..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Management Page -->
+        <div class="page" id="character-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">New Character</button>
+            <button class="toolbar-button">Import</button>
+            <button class="toolbar-button">Export</button>
+            <button class="toolbar-button">Sort</button>
+          </div>
+          <div class="character-layout">
+            <div class="character-list">
+              <div class="character-group">
+                <h3>Main Cast</h3>
+                <div class="character-item active">
+                  <span>John Smith</span>
+                  <span class="character-role">Protagonist</span>
+                </div>
+                <div class="character-item">
+                  <span>Sarah Chen</span>
+                  <span class="character-role">Deuteragonist</span>
+                </div>
+                <div class="character-item">
+                  <span>Viktor Patel</span>
+                  <span class="character-role">Antagonist</span>
+                </div>
+              </div>
+              <div class="character-group">
+                <h3>Supporting Cast</h3>
+                <div class="character-item">
+                  <span>Guard #1</span>
+                  <span class="character-role">Minor</span>
+                </div>
+                <div class="character-item">
+                  <span>Merchant</span>
+                  <span class="character-role">Minor</span>
+                </div>
+              </div>
+            </div>
+            <div class="character-details">
+              <div class="character-tabs">
+                <button class="tab-button active">Basic Info</button>
+                <button class="tab-button">Relations</button>
+                <button class="tab-button">Arc</button>
+                <button class="tab-button">Notes</button>
+              </div>
+              <div class="character-content">
+                <div class="character-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Name</label>
+                      <input type="text" value="John Smith" />
+                    </div>
+                    <div class="form-group">
+                      <label>Role</label>
+                      <select>
+                        <option>Protagonist</option>
+                        <option>Antagonist</option>
+                        <option>Supporting</option>
+                        <option>Minor</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Age</label>
+                      <input type="number" value="32" />
+                    </div>
+                    <div class="form-group">
+                      <label>Gender</label>
+                      <select>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Status</label>
+                      <select>
+                        <option>Active</option>
+                        <option>Inactive</option>
+                        <option>Deceased</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Personality</label>
+                    <textarea
+                      rows="4"
+                      placeholder="Describe the character's personality..."
+                    ></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Background</label>
+                    <textarea
+                      rows="4"
+                      placeholder="Character's backgroundstory..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Management Page -->
+        <div class="page" id="location-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">New Location</button>
+            <button class="toolbar-button">Map View</button>
+            <button class="toolbar-button">Import</button>
+            <button class="toolbar-button">Export</button>
+          </div>
+          <div class="location-layout">
+            <div class="location-list">
+              <div class="location-group">
+                <h3>Northern Realm</h3>
+                <div class="location-item active">
+                  <span>The Ancient Forest</span>
+                  <span class="location-type">Forest/Magical</span>
+                </div>
+                <div class="location-item">
+                  <span>Ice Peaks</span>
+                  <span class="location-type">Mountain</span>
+                </div>
+              </div>
+              <div class="location-group">
+                <h3>Southern Lands</h3>
+                <div class="location-item">
+                  <span>Desert City</span>
+                  <span class="location-type">Urban</span>
+                </div>
+              </div>
+            </div>
+            <div class="location-details">
+              <div class="location-tabs">
+                <button class="tab-button active">Details</button>
+                <button class="tab-button">Map</button>
+                <button class="tab-button">Events</button>
+                <button class="tab-button">Notes</button>
+              </div>
+              <div class="location-content">
+                <div class="location-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Name</label>
+                      <input type="text" value="The Ancient Forest" />
+                    </div>
+                    <div class="form-group">
+                      <label>Type</label>
+                      <select>
+                        <option>Forest/Magical</option>
+                        <option>Mountain</option>
+                        <option>Urban</option>
+                        <option>Coastal</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Description</label>
+                    <textarea
+                      rows="4"
+                      placeholder="Describe the location..."
+                    ></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Key Features</label>
+                    <div class="feature-list">
+                      <div class="feature-item">
+                        <span>Ancient ruins</span>
+                        <button class="remove-btn">×</button>
+                      </div>
+                      <div class="feature-item">
+                        <span>Magical creatures</span>
+                        <button class="remove-btn">×</button>
+                      </div>
+                      <button class="add-feature-btn">+ Add Feature</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Connected Locations</label>
+                    <div class="connection-list">
+                      <div class="connection-item">
+                        <span>Ice Peaks</span>
+                        <span class="connection-type">North</span>
+                        <button class="remove-btn">×</button>
+                      </div>
+                      <div class="connection-item">
+                        <span>Desert City</span>
+                        <span class="connection-type">South</span>
+                        <button class="remove-btn">×</button>
+                      </div>
+                      <button class="add-connection-btn">
+                        + Add Connection
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline View Page -->
+        <div class="page" id="timeline-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">Add Event</button>
+            <button class="toolbar-button">Filter</button>
+            <button class="toolbar-button">Sort</button>
+            <button class="toolbar-button">Import</button>
+            <button class="toolbar-button">Export</button>
+          </div>
+          <div class="timeline-layout">
+            <div class="timeline-sidebar">
+              <div class="timeline-filters">
+                <h3>Filter</h3>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Main Plot
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Character Arcs
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> World Events
+                </label>
+              </div>
+              <div class="timeline-sort">
+                <h3>Sort By</h3>
+                <label class="radio-label">
+                  <input type="radio" name="sort" checked /> Chronological
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="sort" /> Character
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="sort" /> Location
+                </label>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h2>Year 1042 - The Great War</h2>
+                <div class="timeline-view-controls">
+                  <button class="view-btn active">Today</button>
+                  <button class="view-btn">Week</button>
+                  <button class="view-btn">Month</button>
+                  <button class="view-btn">Year</button>
+                  <button class="view-btn">Custom</button>
+                </div>
+              </div>
+              <div class="timeline-visualization">
+                <div class="timeline-seasons">
+                  <div class="season">Spring</div>
+                  <div class="season">Summer</div>
+                  <div class="season">Autumn</div>
+                  <div class="season">Winter</div>
+                </div>
+                <div class="timeline-events">
+                  <div class="timeline-line">
+                    <div class="timeline-point" style="left: 20%">
+                      <div class="event-marker"></div>
+                      <div class="event-label">Event A</div>
+                    </div>
+                    <div class="timeline-point" style="left: 45%">
+                      <div class="event-marker"></div>
+                      <div class="event-label">Event B</div>
+                    </div>
+                    <div class="timeline-point" style="left: 70%">
+                      <div class="event-marker"></div>
+                      <div class="event-label">Event C</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="event-details">
+                <h3>Event Details</h3>
+                <div class="event-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Event Name</label>
+                      <input type="text" value="The Battle of Twin Peaks" />
+                    </div>
+                    <div class="form-group">
+                      <label>Date</label>
+                      <input type="text" value="Summer, 1042" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Characters</label>
+                      <input type="text" value="John, Sarah, Viktor" />
+                    </div>
+                    <div class="form-group">
+                      <label>Location</label>
+                      <input type="text" value="Ice Peaks" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Description</label>
+                    <textarea
+                      rows="4"
+                      placeholder="Describe the event..."
+                    ></textarea>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn-primary">Save Changes</button>
+                    <button class="btn-secondary">Delete Event</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Dashboard Page -->
+        <div class="page" id="analysis-page">
+          <div class="editor-toolbar">
+            <button class="toolbar-button">Export Report</button>
+            <button class="toolbar-button">Refresh Analysis</button>
+            <button class="toolbar-button">Settings</button>
+          </div>
+          <div class="analysis-dashboard">
+            <div class="dashboard-header">
+              <div class="overall-score">
+                <h2>Overall Score</h2>
+                <div class="score-circle">
+                  <span class="score-number">87</span>
+                  <span class="score-label">/100</span>
+                </div>
+              </div>
+              <div class="quick-stats">
+                <div class="stat-item">
+                  <label>Words</label>
+                  <span>12,340</span>
+                </div>
+                <div class="stat-item">
+                  <label>Reading Time</label>
+                  <span>49 min</span>
+                </div>
+                <div class="stat-item">
+                  <label>Grade Level</label>
+                  <span>7.2</span>
+                </div>
+              </div>
+            </div>
+            <div class="analysis-grid">
+              <div class="analysis-card">
+                <h3>Grammar & Style</h3>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width: 70%"></div>
+                </div>
+                <span class="percentage">70%</span>
+                <ul class="analysis-details">
+                  <li>Passive voice: 15 instances</li>
+                  <li>Complex sentences: 8</li>
+                  <li>Grammar issues: 3</li>
+                </ul>
+              </div>
+              <div class="analysis-card">
+                <h3>Story Structure</h3>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width: 80%"></div>
+                </div>
+                <span class="percentage">80%</span>
+                <ul class="analysis-details">
+                  <li>Plot points: Complete</li>
+                  <li>Pacing: Good</li>
+                  <li>Scene balance: Needs work</li>
+                </ul>
+              </div>
+              <div class="analysis-card">
+                <h3>Vocabulary</h3>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width: 90%"></div>
+                </div>
+                <span class="percentage">90%</span>
+                <ul class="analysis-details">
+                  <li>Unique words: 2,450</li>
+                  <li>Advanced terms: 180</li>
+                  <li>Repetition: Low</li>
+                </ul>
+              </div>
+              <div class="analysis-card">
+                <h3>Character Balance</h3>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width: 70%"></div>
+                </div>
+                <span class="percentage">70%</span>
+                <ul class="analysis-details">
+                  <li>Dialogue distribution</li>
+                  <li>Character arcs</li>
+                  <li>Relationship dynamics</li>
+                </ul>
+              </div>
+            </div>
+            <div class="recent-changes">
+              <h3>Recent Changes</h3>
+              <ul class="change-list">
+                <li class="change-item improved">
+                  <span class="change-icon">↑</span>
+                  <span class="change-text">Improved dialogue tags</span>
+                </li>
+                <li class="change-item declined">
+                  <span class="change-icon">↓</span>
+                  <span class="change-text">Passive voice increased</span>
+                </li>
+                <li class="change-item neutral">
+                  <span class="change-icon">→</span>
+                  <span class="change-text">Consistent character voices</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settings-page">
+          <!-- ... settings page content ... -->
+        </div>
+      </main>
+
+      <!-- Right Analysis Panel -->
+      <aside class="analysis-panel">
+        <div class="analysis-tabs">
+          <button class="tab-button">Overview</button>
+          <button class="tab-button">Story</button>
+          <button class="tab-button active">Connections</button>
+          <button class="tab-button">Style</button>
+        </div>
+        <div class="analysis-content">
+          <!-- Connections Content -->
+          <div class="connections-view">
+            <div class="connections-section">
+              <h3>Character Development</h3>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 85%"></div>
+              </div>
+              <div class="development-stats">
+                <span>Growth Points: 12</span>
+                <span>Key Moments: 8</span>
+              </div>
+            </div>
+
+            <div class="connections-section">
+              <h3>Relationship Mapping</h3>
+              <div class="relationship-map">
+                <div class="relationship-item">
+                  <span>John → Sarah</span>
+                  <span class="relationship-type">Mentor</span>
+                </div>
+                <div class="relationship-item">
+                  <span>Sarah → Viktor</span>
+                  <span class="relationship-type">Rival</span>
+                </div>
+                <div class="relationship-item">
+                  <span>Viktor → John</span>
+                  <span class="relationship-type">Enemy</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="connections-section">
+              <h3>Dialog Analysis</h3>
+              <div class="dialog-stats">
+                <div class="stat-item">
+                  <label>Total Conversations</label>
+                  <span>24</span>
+                </div>
+                <div class="stat-item">
+                  <label>Key Dialogues</label>
+                  <span>8</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="connections-section">
+              <h3>Character Arc Tracking</h3>
+              <div class="arc-timeline">
+                <div class="arc-point">
+                  <span class="arc-marker">●</span>
+                  <span class="arc-label">Introduction</span>
+                </div>
+                <div class="arc-point">
+                  <span class="arc-marker">●</span>
+                  <span class="arc-label">Challenge</span>
+                </div>
+                <div class="arc-point active">
+                  <span class="arc-marker">●</span>
+                  <span class="arc-label">Growth</span>
+                </div>
+                <div class="arc-point">
+                  <span class="arc-marker">○</span>
+                  <span class="arc-label">Resolution</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="connections-section">
+              <h3>Motivation Analysis</h3>
+              <div class="motivation-list">
+                <div class="motivation-item">
+                  <span class="motivation-label">Primary Goal</span>
+                  <span class="motivation-text">Save the kingdom</span>
+                </div>
+                <div class="motivation-item">
+                  <span class="motivation-label">Internal Conflict</span>
+                  <span class="motivation-text">Trust issues</span>
+                </div>
+                <div class="motivation-item">
+                  <span class="motivation-label">External Pressure</span>
+                  <span class="motivation-text">Time constraint</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="connections-section">
+              <h3>Interaction Patterns</h3>
+              <div class="interaction-stats">
+                <div class="interaction-chart">
+                  <div class="chart-bar" style="height: 60%">
+                    <span class="chart-label">Direct</span>
+                  </div>
+                  <div class="chart-bar" style="height: 40%">
+                    <span class="chart-label">Indirect</span>
+                  </div>
+                  <div class="chart-bar" style="height: 80%">
+                    <span class="chart-label">Conflict</span>
+                  </div>
+                  <div class="chart-bar" style="height: 30%">
+                    <span class="chart-label">Support</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <div>Words: 0 | Characters: 0 | Reading Time: 0 min</div>
+    </footer>
+
+    <!-- Add modal for new project -->
+    <div class="modal" id="new-project-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Create New Project</h2>
+          <button class="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" placeholder="Enter project name" />
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select>
+              <option>Novel</option>
+              <option>Short Story</option>
+              <option>Script</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              rows="3"
+              placeholder="Enter project description"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary modal-close">Cancel</button>
+            <button class="btn-primary">Create Project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Page switching functionality
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.addEventListener('click', () => {
+          // Remove active class from all sidebar items
+          document
+            .querySelectorAll('.sidebar-item')
+            .forEach(i => i.classList.remove('active'));
+          // Add active class to clicked item
+          item.classList.add('active');
+
+          // Get the page id from the clicked item's text
+          const pageText = item
+            .querySelector('span:last-child')
+            .textContent.toLowerCase();
+          let pageId = '';
+
+          // Map sidebar text to page IDs
+          switch (pageText) {
+            case 'dashboard':
+              pageId = 'dashboard-page';
+              break;
+            case 'editor':
+              pageId = 'editor-page';
+              break;
+            case 'plot outline':
+              pageId = 'plot-outline-page';
+              break;
+            case 'characters':
+              pageId = 'character-page';
+              break;
+            case 'locations':
+              pageId = 'location-page';
+              break;
+            case 'timeline':
+              pageId = 'timeline-page';
+              break;
+            case 'analysis':
+              pageId = 'analysis-page';
+              break;
+            case 'settings':
+              pageId = 'settings-page';
+              break;
+            default:
+              pageId = 'editor-page';
+          }
+
+          // Hide all pages
+          document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+          });
+
+          // Show the selected page
+          const selectedPage = document.getElementById(pageId);
+          if (selectedPage) {
+            selectedPage.classList.add('active');
+          }
+        });
+      });
+
+      // Tab switching in analysis panel and other areas
+      document.querySelectorAll('.tab-button').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabContainer = tab.closest(
+            '.analysis-tabs, .character-tabs, .location-tabs'
+          );
+          if (tabContainer) {
+            tabContainer
+              .querySelectorAll('.tab-button')
+              .forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+          }
+        });
+      });
+
+      // Settings navigation
+      document.querySelectorAll('.settings-nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          document
+            .querySelectorAll('.settings-nav-item')
+            .forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+        });
+      });
+
+      // Panel resizing functionality
+      const container = document.querySelector('.container');
+      const leftHandle = document.querySelector('.resize-handle.left');
+      const rightHandle = document.querySelector('.resize-handle.right');
+
+      let isResizing = false;
+      let currentHandle = null;
+      let startX;
+      let startWidths = {};
+
+      function initResize(e, handle) {
+        isResizing = true;
+        currentHandle = handle;
+        startX = e.pageX;
+
+        // Store starting widths
+        startWidths = {
+          sidebar: sidebar.offsetWidth,
+          analysis: analysisPanel.offsetWidth,
+          main: mainContent.offsetWidth,
+        };
+
+        // Add resize styling
+        document.body.style.cursor = 'col-resize';
+        document.addEventListener('mousemove', handleResize);
+        document.addEventListener('mouseup', stopResize);
+      }
+
+      function handleResize(e) {
+        if (!isResizing) return;
+
+        const dx = e.pageX - startX;
+        const containerWidth = container.offsetWidth;
+
+        if (currentHandle === leftHandle) {
+          // Calculate new sidebar width while ensuring main content stays at least 300px
+          const maxSidebarWidth = containerWidth - 600; // 300px for main + 300px min for analysis panel
+          const newSidebarWidth = Math.max(
+            250,
+            Math.min(maxSidebarWidth, startWidths.sidebar + dx)
+          );
+          sidebar.style.width = `${newSidebarWidth}px`;
+          leftHandle.style.left = `${newSidebarWidth}px`;
+        } else if (currentHandle === rightHandle) {
+          // Calculate new analysis panel width while ensuring main content stays at least 300px
+          const maxAnalysisPanelWidth =
+            containerWidth - (sidebar.offsetWidth + 300); // Ensure main content has at least 300px
+          const newAnalysisPanelWidth = Math.max(
+            300,
+            Math.min(maxAnalysisPanelWidth, startWidths.analysis - dx)
+          );
+          analysisPanel.style.width = `${newAnalysisPanelWidth}px`;
+          rightHandle.style.right = `${newAnalysisPanelWidth}px`;
+        }
+
+        // Update CSS variables
+        document.documentElement.style.setProperty(
+          '--sidebar-width',
+          `${sidebar.offsetWidth}px`
+        );
+        document.documentElement.style.setProperty(
+          '--analysis-width',
+          `${analysisPanel.offsetWidth}px`
+        );
+      }
+
+      function stopResize() {
+        isResizing = false;
+        document.body.style.cursor = '';
+        document.removeEventListener('mousemove', handleResize);
+        document.removeEventListener('mouseup', stopResize);
+
+        // Save sizes
+        savePanelSizes();
+      }
+
+      // Initialize resize handlers
+      leftHandle.addEventListener('mousedown', e => initResize(e, leftHandle));
+      rightHandle.addEventListener('mousedown', e =>
+        initResize(e, rightHandle)
+      );
+
+      // Update the save panel sizes function
+      function savePanelSizes() {
+        localStorage.setItem('sidebarWidth', `${sidebar.offsetWidth}px`);
+        localStorage.setItem(
+          'analysisPanelWidth',
+          `${analysisPanel.offsetWidth}px`
+        );
+      }
+
+      // Load panel sizes on page load
+      function loadPanelSizes() {
+        const savedSidebarWidth = localStorage.getItem('sidebarWidth');
+        const savedAnalysisPanelWidth =
+          localStorage.getItem('analysisPanelWidth');
+
+        if (savedSidebarWidth) {
+          sidebar.style.width = savedSidebarWidth;
+          leftHandle.style.left = savedSidebarWidth;
+          document.documentElement.style.setProperty(
+            '--sidebar-width',
+            savedSidebarWidth
+          );
+        }
+
+        if (savedAnalysisPanelWidth) {
+          analysisPanel.style.width = savedAnalysisPanelWidth;
+          rightHandle.style.right = savedAnalysisPanelWidth;
+          document.documentElement.style.setProperty(
+            '--analysis-width',
+            savedAnalysisPanelWidth
+          );
+        }
+      }
+
+      // Load saved sizes on page load
+      loadPanelSizes();
+
+      // Project dropdown functionality
+      document.addEventListener('DOMContentLoaded', function () {
+        const projectDropdown = document.querySelector('.project-dropdown');
+        const projectSelect = document.querySelector('.project-select');
+        const projectOptions = document.querySelectorAll('.project-option');
+        const modal = document.getElementById('new-project-modal');
+        const modalCloseButtons = document.querySelectorAll('.modal-close');
+
+        // Initialize project selector
+        if (!projectSelect.textContent || projectSelect.textContent === '') {
+          projectSelect.textContent = 'Select Project ▼';
+        }
+
+        projectSelect.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          projectDropdown.classList.toggle('active');
+          console.log(
+            'Dropdown clicked, active:',
+            projectDropdown.classList.contains('active')
+          );
+        });
+
+        projectOptions.forEach(option => {
+          option.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const action = option.dataset.action;
+            const projectName = option.textContent.trim();
+
+            if (action === 'new') {
+              modal.classList.add('active');
+            } else if (action === 'load') {
+              document.querySelector(
+                '.project-title'
+              ).textContent = `Project: ${projectName}`;
+              projectSelect.textContent = projectName + ' ▼';
+            }
+            projectDropdown.classList.remove('active');
+          });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+          if (!projectDropdown.contains(e.target)) {
+            projectDropdown.classList.remove('active');
+          }
+        });
+
+        // Close modal when clicking close button or outside
+        modalCloseButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            modal.classList.remove('active');
+          });
+        });
+
+        window.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            modal.classList.remove('active');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

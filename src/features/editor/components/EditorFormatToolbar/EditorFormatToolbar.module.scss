@@ -1,0 +1,117 @@
+.formatToolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background-color: var(--background-paper);
+  border-bottom: 1px solid var(--border-color);
+  gap: 2px;
+  height: 36px;
+}
+
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 4px;
+  border-right: 1px solid var(--border-color);
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.formatButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+
+  &:hover {
+    background-color: var(--background-hover);
+  }
+
+  &.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  &[title^='Heading'] {
+    width: auto;
+    padding: 0 6px;
+    font-family: var(--font-sans);
+  }
+}
+
+.fontSizeSelect {
+  height: 28px;
+  padding: 0 24px 0 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background-color: var(--background-paper);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  appearance: menulist;
+  min-width: 70px;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  option {
+    background-color: var(--background-paper);
+    color: var(--text-primary);
+    padding: 4px 8px;
+  }
+}
+
+// Dark theme adjustments
+:global([data-theme='dark']) {
+  .formatToolbar {
+    background-color: var(--toolbar-background-dark);
+    border-color: var(--border-color-dark);
+  }
+
+  .toolGroup {
+    border-color: var(--border-color-dark);
+  }
+
+  .formatButton {
+    color: var(--text-color-dark);
+
+    &:hover {
+      background-color: var(--button-hover-background-dark);
+      border-color: var(--border-color-dark);
+    }
+  }
+
+  .fontSizeSelect {
+    background-color: var(--input-background-dark);
+    border-color: var(--border-color-dark);
+    color: var(--text-color-dark);
+
+    &:hover {
+      border-color: var(--border-hover-color-dark);
+    }
+
+    option {
+      background-color: var(--dropdown-background-dark);
+      color: var(--text-color-dark);
+    }
+  }
+}

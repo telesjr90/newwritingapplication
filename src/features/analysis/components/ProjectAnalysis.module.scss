@@ -1,0 +1,144 @@
+// Generated empty style file
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  min-height: 600px;
+}
+
+.tabs {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: 8px 8px 0 0;
+  box-shadow: var(--mui-shadows-2);
+
+  :global {
+    .MuiTabs-indicator {
+      height: 3px;
+    }
+
+    .MuiTab-root {
+      min-width: 120px;
+      font-weight: 500;
+      text-transform: none;
+
+      &.Mui-selected {
+        color: var(--mui-palette-primary-main);
+      }
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  border-radius: 0 0 8px 8px;
+  background-color: var(--mui-palette-background-paper);
+  box-shadow: var(--mui-shadows-2);
+  overflow: hidden;
+
+  .section {
+    margin-bottom: 2rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+
+  p {
+    color: var(--mui-palette-text-secondary);
+    margin: 0;
+  }
+}
+
+.errorContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.errorMessage {
+  color: var(--mui-palette-error-main);
+  background-color: var(--mui-palette-error-light);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 0;
+}
+
+// Analysis section styles
+.themeSection,
+.characterSection,
+.narrativeSection,
+.deviceSection,
+.styleSection {
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .chart {
+    height: 300px;
+    margin: 1.5rem 0;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .card {
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: var(--mui-palette-action-hover);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--mui-shadows-4);
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .tabs {
+    :global {
+      .MuiTab-root {
+        min-width: 100px;
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .chart {
+    height: 250px !important;
+  }
+}

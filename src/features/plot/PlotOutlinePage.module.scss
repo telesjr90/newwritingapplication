@@ -1,0 +1,225 @@
+from './';
+
+.plotOutlinePage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.plotOutlineContent {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+.plotPointsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.plotPoint {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &.setup {
+    border-left: 4px solid $info-color;
+  }
+
+  &.conflict {
+    border-left: 4px solid $warning-color;
+  }
+
+  &.risingAction {
+    border-left: 4px solid $primary-color;
+  }
+
+  &.climax {
+    border-left: 4px solid $danger-color;
+  }
+
+  &.resolution {
+    border-left: 4px solid $success-color;
+  }
+}
+
+.plotPointHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.pointMeta {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.pointChapter {
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.pointType {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius;
+  text-transform: capitalize;
+
+  &.setup {
+    background-color: rgba($info-color, 0.1);
+    color: $info-color;
+  }
+
+  &.conflict {
+    background-color: rgba($warning-color, 0.1);
+    color: $warning-color;
+  }
+
+  &.risingAction {
+    background-color: rgba($primary-color, 0.1);
+    color: $primary-color;
+  }
+
+  &.climax {
+    background-color: rgba($danger-color, 0.1);
+    color: $danger-color;
+  }
+
+  &.resolution {
+    background-color: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+}
+
+.pointDescription {
+  color: var(--text-color);
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+}
+
+.pointSection {
+  margin-bottom: $spacing-md;
+
+  h4 {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: var(--text-color);
+  }
+}
+
+.characterTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.characterTag {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  color: var(--text-color);
+  border-radius: $border-radius;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.2);
+  }
+}
+
+.pointList {
+  list-style-type: disc;
+  margin: 0;
+  padding-left: $spacing-lg;
+  color: var(--text-color);
+
+  li {
+    margin-bottom: $spacing-xs;
+    line-height: 1.4;
+  }
+}
+
+.pointOutcome {
+  color: var(--text-color);
+  font-style: italic;
+  line-height: 1.4;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.05);
+  border-radius: $border-radius;
+}
+
+.pointActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+}
+
+.actionButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+
+  &:last-child {
+    color: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+}

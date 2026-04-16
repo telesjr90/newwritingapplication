@@ -1,0 +1,70 @@
+@import '@/styles/abstracts/variables';
+
+.outlinePanel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--panel-background);
+  color: var(--text-color);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-md;
+}
+
+.headingList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.headingItem {
+  padding: $spacing-sm 0;
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+.emptyState {
+  color: var(--text-muted);
+  text-align: center;
+  padding: $spacing-lg;
+}

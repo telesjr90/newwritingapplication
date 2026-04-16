@@ -1,0 +1,249 @@
+.performance-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.metrics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.metrics-header h2 {
+  margin: 0;
+  color: #212121;
+  font-size: 1.5em;
+}
+
+.health-score {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+.status-healthy {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-warning {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+.status-critical {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.metrics-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.summary-item label {
+  color: #757575;
+  font-size: 0.9em;
+}
+
+.summary-item span {
+  color: #212121;
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+.violations-section {
+  margin-bottom: 24px;
+}
+
+.violations-section h3 {
+  margin: 0 0 16px 0;
+  color: #212121;
+  font-size: 1.2em;
+}
+
+.violations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.violation-item {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.violation-warning {
+  border-left: 4px solid #ffa726;
+}
+
+.violation-critical {
+  border-left: 4px solid #ef5350;
+}
+
+.violation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.violation-metric {
+  font-weight: 500;
+  color: #212121;
+}
+
+.violation-level {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.violation-warning .violation-level {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+.violation-critical .violation-level {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.violation-details {
+  display: flex;
+  justify-content: space-between;
+  color: #757575;
+  font-size: 0.9em;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.metric-header h4 {
+  margin: 0;
+  color: #212121;
+  font-size: 1.1em;
+}
+
+.metric-value {
+  font-weight: 500;
+  color: #1976d2;
+}
+
+.metric-trend {
+  height: 100px;
+  /* Add styles for trend visualization */
+}
+
+/* Loading state */
+.performance-metrics.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.loading-message {
+  color: #757575;
+  font-size: 1.1em;
+}
+
+/* Error state */
+.performance-metrics.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.error-message {
+  padding: 16px;
+  background-color: #ffebee;
+  color: #c62828;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.performance-metrics {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .performance-metrics {
+    padding: 16px;
+  }
+
+  .metrics-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .health-score {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .metrics-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .violations-list {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+} 

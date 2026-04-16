@@ -1,0 +1,123 @@
+.main-content {
+  @apply flex flex-col flex-1 overflow-hidden bg-gray-50;
+}
+
+/* Toolbar */
+.toolbar {
+  @apply flex items-center justify-between px-4 py-2 border-b border-gray-200 bg-white;
+}
+
+.toolbar-button {
+  @apply flex items-center px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200;
+}
+
+.toolbar-button:disabled {
+  @apply text-gray-400 bg-gray-100 cursor-not-allowed;
+}
+
+.toolbar-button-icon {
+  @apply flex-shrink-0;
+}
+
+.toolbar-button-label {
+  @apply ml-2;
+}
+
+.toolbar-stats {
+  @apply flex items-center space-x-4 text-sm text-gray-500;
+}
+
+.toolbar-stat {
+  @apply flex items-center;
+}
+
+.toolbar-stat-icon {
+  @apply flex-shrink-0;
+}
+
+.toolbar-stat-value {
+  @apply ml-2;
+}
+
+/* Editor Container */
+.editor-container {
+  @apply flex-1 overflow-hidden bg-white;
+  height: calc(
+    100vh - 8rem
+  ); /* Adjust based on toolbar and status bar height */
+}
+
+/* Status Bar */
+.status-bar {
+  @apply flex items-center justify-between px-4 py-1.5 border-t border-gray-200 bg-white text-xs text-gray-500;
+}
+
+.status-bar-section {
+  @apply flex items-center space-x-4;
+}
+
+.status-bar-button {
+  @apply hover:text-gray-700 transition-colors duration-200;
+}
+
+/* Dark Mode */
+.dark .main-content {
+  @apply bg-gray-900;
+}
+
+.dark .toolbar,
+.dark .status-bar {
+  @apply bg-gray-800 border-gray-700;
+}
+
+.dark .toolbar-button {
+  @apply text-gray-300 hover:bg-gray-700;
+}
+
+.dark .toolbar-button:disabled {
+  @apply text-gray-500 bg-gray-700;
+}
+
+.dark .toolbar-stats {
+  @apply text-gray-400;
+}
+
+.dark .editor-container {
+  @apply bg-gray-800;
+}
+
+.dark .status-bar-button {
+  @apply hover:text-gray-300;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .toolbar {
+    @apply flex-col space-y-2;
+  }
+
+  .toolbar-stats {
+    @apply w-full justify-between;
+  }
+
+  .status-bar {
+    @apply hidden;
+  }
+}
+
+/* Animations */
+.toolbar-button,
+.status-bar-button {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* Focus States */
+.toolbar-button:focus,
+.status-bar-button:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+.dark .toolbar-button:focus,
+.dark .status-bar-button:focus {
+  @apply ring-blue-400 ring-offset-gray-800;
+}

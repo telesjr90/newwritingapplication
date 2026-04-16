@@ -1,0 +1,30 @@
+{
+  "characters": [
+    {
+      "id": "char-1",
+      "name": "John Smith",
+      "type": "major",
+      "description": "Main protagonist",
+      "relationships": [
+        {
+          "targetId": "char-2",
+          "type": "friend",
+          "strength": 4
+        }
+      ]
+    },
+    {
+      "id": "char-2",
+      "name": "Jane Doe",
+      "type": "major",
+      "description": "Deuteragonist",
+      "relationships": [
+        {
+          "targetId": "char-1",
+          "type": "friend",
+          "strength": 4
+        }
+      ]
+    }
+  ]
+} 

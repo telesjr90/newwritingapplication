@@ -1,0 +1,135 @@
+.story-structure-map {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.story-structure-map svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.story-structure-map .story-arc {
+    cursor: pointer;
+    transition: stroke-opacity 0.2s ease-in-out, stroke-width 0.2s ease-in-out;
+}
+
+.story-structure-map .story-arc:hover {
+    stroke-opacity: 1 !important;
+    stroke-width: 4px;
+}
+
+.story-structure-map .story-arc.selected {
+    stroke-opacity: 1;
+    stroke-width: 4px;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.2));
+}
+
+.story-structure-map .plot-point {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.story-structure-map .plot-point:hover {
+    transform: scale(1.1);
+}
+
+.story-structure-map .plot-point.selected circle {
+    stroke: #2d3748;
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.2));
+}
+
+.story-structure-map .axis-label {
+    font-size: 14px;
+    font-weight: 500;
+    fill: #2d3748;
+}
+
+.story-structure-map .tooltip {
+    position: absolute;
+    padding: 12px 16px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10;
+    white-space: pre-wrap;
+    max-width: 300px;
+    opacity: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.story-structure-map .tooltip strong {
+    color: #a0aec0;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+/* Dark mode styles */
+@media (prefers-color-scheme: dark) {
+    .story-structure-map {
+        background-color: #1a202c;
+    }
+
+    .story-structure-map .axis-label {
+        fill: #e2e8f0;
+    }
+
+    .story-structure-map .plot-point.selected circle {
+        stroke: #e2e8f0;
+    }
+
+    .story-structure-map .tooltip {
+        background-color: rgba(45, 55, 72, 0.95);
+    }
+
+    .story-structure-map .tooltip strong {
+        color: #cbd5e0;
+    }
+}
+
+/* Animation styles */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.story-structure-map .plot-point.selected {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .story-structure-map {
+        padding: 10px;
+    }
+
+    .story-structure-map .axis-label {
+        font-size: 12px;
+    }
+
+    .story-structure-map .tooltip {
+        padding: 8px 12px;
+        font-size: 11px;
+        max-width: 250px;
+    }
+
+    .story-structure-map .tooltip strong {
+        font-size: 12px;
+    }
+} 

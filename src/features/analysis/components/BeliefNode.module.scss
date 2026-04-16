@@ -1,0 +1,134 @@
+.node {
+  @include mix.card-base;
+  min-width: 200px;
+  max-width: 300px;
+
+  &--core {
+    border-color: var(--primary-color);
+
+    .node-header {
+      background-color: var(--primary-color-alpha);
+    }
+  }
+
+  &--supporting {
+    border-color: var(--success-color);
+
+    .node-header {
+      background-color: rgba(var(--success-color), 0.1);
+    }
+  }
+
+  &--conflicting {
+    border-color: var(--error-color);
+
+    .node-header {
+      background-color: rgba(var(--error-color), 0.1);
+    }
+  }
+
+  &--neutral {
+    border-color: var(--border-color);
+
+    .node-header {
+      background-color: var(--surface-background-alt);
+    }
+  }
+}
+
+.node-header {
+  @include mix.flex(row, space-between, center);
+  padding: var(--spacing-sm);
+  border-top-left-radius: var(--border-radius-md);
+  border-top-right-radius: var(--border-radius-md);
+
+  .node-type {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .node-actions {
+    @include mix.flex(row, flex-end, center);
+    gap: var(--spacing-xs);
+  }
+}
+
+.node-content {
+  padding: var(--spacing-md);
+
+  .belief-text {
+    color: var(--text-color-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .belief-source {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-xs);
+    color: var(--text-color-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-sm);
+
+    .source-icon {
+      font-size: 16px;
+    }
+  }
+
+  .belief-metadata {
+    @include mix.flex(column);
+    gap: var(--spacing-xs);
+
+    .metadata-item {
+      @include mix.flex(row, flex-start, center);
+      gap: var(--spacing-xs);
+      font-size: var(--font-size-sm);
+      color: var(--text-color-secondary);
+
+      .metadata-label {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.node-footer {
+  @include mix.flex(row, space-between, center);
+  padding: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+
+  .confidence-level {
+    @include mix.flex(row, center, center);
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--surface-background-alt);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .node-controls {
+    @include mix.flex(row, flex-end, center);
+    gap: var(--spacing-xs);
+  }
+}
+
+.handle {
+  width: 8px;
+  height: 8px;
+  background-color: var(--surface-background);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+
+  &--source {
+    top: 50%;
+    right: -4px;
+  }
+
+  &--target {
+    top: 50%;
+    left: -4px;
+  }
+
+  &:hover {
+    background-color: var(--primary-color-alpha);
+    border-color: var(--primary-color);
+  }
+}

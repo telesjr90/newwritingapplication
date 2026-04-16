@@ -1,0 +1,309 @@
+@use 'sass:color';
+
+// Theme Colors
+$primary-color: #1a73e8 !default;
+$primary-color-dark: #1565c0 !default;
+$primary-color-light: #42a5f5 !default;
+$primary-color-rgb: 26, 115, 232 !default;
+
+$secondary-color: #455a64 !default;
+$secondary-color-dark: #37474f !default;
+$secondary-color-light: #607d8b !default;
+$secondary-color-rgb: 69, 90, 100 !default;
+
+$success-color: #2e7d32 !default;
+$success-color-rgb: 46, 125, 50 !default;
+
+$warning-color: #ed6c02 !default;
+$warning-color-rgb: 237, 108, 2 !default;
+
+$error-color: #d32f2f !default;
+$error-color-rgb: 211, 47, 47 !default;
+
+$info-color: #0288d1 !default;
+$info-color-rgb: 2, 136, 209 !default;
+
+// Layout Dimensions
+$header-height: 64px !default;
+$footer-height: 48px !default;
+$sidebar-width: 280px !default;
+$sidebar-width-collapsed: 64px !default;
+$analysis-panel-width: 320px !default;
+$toolbar-height: 48px !default;
+$status-bar-height: 24px !default;
+
+// Typography
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !default;
+$font-family-mono: 'JetBrains Mono', monospace !default;
+$font-size-base: 1rem !default;
+$line-height-base: 1.5 !default;
+
+$font-size-xs: 0.75rem !default;
+$font-size-sm: 0.875rem !default;
+$font-size-md: 1rem !default;
+$font-size-lg: 1.125rem !default;
+$font-size-xl: 1.25rem !default;
+$font-size-xxl: 1.5rem !default;
+
+$font-weight-light: 300 !default;
+$font-weight-normal: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700 !default;
+
+// Spacing
+$spacing-xxs: 0.25rem !default;
+$spacing-xs: 0.5rem !default;
+$spacing-sm: 0.75rem !default;
+$spacing-md: 1rem !default;
+$spacing-lg: 1.5rem !default;
+$spacing-xl: 2rem !default;
+$spacing-xxl: 3rem !default;
+
+// Borders
+$border-width: 1px !default;
+$border-width-thick: 2px !default;
+$border-radius: 0.5rem !default;
+$border-radius-sm: 0.25rem !default;
+$border-radius-md: 0.375rem !default;
+$border-radius-lg: 0.5rem !default;
+$border-radius-xl: 1rem !default;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !default;
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !default;
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !default;
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !default;
+
+// Transitions
+$transition-base: 0.2s ease-in-out !default;
+$transition-fast: 0.1s ease-in-out !default;
+$transition-slow: 0.3s ease-in-out !default;
+
+// Z-index
+$z-index-dropdown: 1000 !default;
+$z-index-sticky: 1020 !default;
+$z-index-fixed: 1030 !default;
+$z-index-modal-backdrop: 1040 !default;
+$z-index-modal: 1050 !default;
+$z-index-popover: 1060 !default;
+$z-index-tooltip: 1070 !default;
+
+// Theme Colors (Light/Dark)
+$theme-light-bg: #ffffff !default;
+$theme-light-text: #1a1a1a !default;
+$border-color: #e0e0e0 !default;
+
+$theme-dark-bg: #121212 !default;
+$theme-dark-text: #ffffff !default;
+
+// Breakpoints
+$breakpoint-sm: 640px !default;
+$breakpoint-md: 768px !default;
+$breakpoint-lg: 1024px !default;
+$breakpoint-xl: 1280px !default;
+$breakpoint-2xl: 1536px !default;
+
+// Grid
+$grid-columns: 12 !default;
+$grid-gutter-width: $spacing-md !default;
+
+// Container
+$container-max-widths: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+) !default;
+
+// CSS Variables
+:root {
+  // Base Colors
+  --color-primary: #{$primary-color};
+  --color-background: #{$theme-light-bg};
+  --color-text: #{$theme-light-text};
+  --color-border: #{$border-color};
+
+  --color-primary-dark: #{$primary-color-dark};
+  --color-primary-light: #{$primary-color-light};
+  --color-primary-rgb: #{$primary-color-rgb};
+
+  --color-secondary: #{$secondary-color};
+  --color-secondary-dark: #{$secondary-color-dark};
+  --color-secondary-light: #{$secondary-color-light};
+  --color-secondary-rgb: #{$secondary-color-rgb};
+
+  --color-success: #{$success-color};
+  --color-success-rgb: #{$success-color-rgb};
+  --color-warning: #{$warning-color};
+  --color-warning-rgb: #{$warning-color-rgb};
+  --color-error: #{$error-color};
+  --color-error-rgb: #{$error-color-rgb};
+  --color-info: #{$info-color};
+  --color-info-rgb: #{$info-color-rgb};
+
+  // Light Theme (default)
+  --bg-primary: var(--color-background);
+  --bg-secondary: #{color.adjust($theme-light-bg, $lightness: -3%)};
+  --bg-tertiary: #{color.adjust($theme-light-bg, $lightness: -6%)};
+  --bg-disabled: #{color.adjust($theme-light-bg, $lightness: -8%)};
+
+  --text-primary: var(--color-text);
+  --text-secondary: #{color.adjust($theme-light-text, $alpha: -0.4)};
+  --text-disabled: #{color.adjust($theme-light-text, $alpha: -0.6)};
+  --text-on-primary: var(--color-background);
+
+  --border-color: var(--color-border);
+  --border-hover: #{color.adjust($border-color, $lightness: -15%)};
+
+  --surface-color: var(--color-background);
+  --surface-color-hover: #{color.adjust($theme-light-bg, $lightness: -3%)};
+
+  --shadow-color: rgba(0, 0, 0, 0.1);
+
+  &[data-theme='dark'] {
+    --color-background: #{$theme-dark-bg};
+    --color-text: #{$theme-dark-text};
+    --color-border: #{color.adjust($theme-dark-bg, $lightness: 15%)};
+
+    --bg-primary: var(--color-background);
+    --bg-secondary: #{color.adjust($theme-dark-bg, $lightness: 3%)};
+    --bg-tertiary: #{color.adjust($theme-dark-bg, $lightness: 6%)};
+    --bg-disabled: #{color.adjust($theme-dark-bg, $lightness: 8%)};
+
+    --text-primary: var(--color-text);
+    --text-secondary: #{color.adjust($theme-dark-text, $alpha: -0.3)};
+    --text-disabled: #{color.adjust($theme-dark-text, $alpha: -0.5)};
+    --text-on-primary: var(--color-text);
+
+    --border-color: var(--color-border);
+    --border-hover: #{color.adjust($theme-dark-bg, $lightness: 25%)};
+
+    --surface-color: var(--color-background);
+    --surface-color-hover: #{color.adjust($theme-dark-bg, $lightness: 3%)};
+
+    --shadow-color: rgba(0, 0, 0, 0.3);
+  }
+
+  // CSS Custom Properties (Variables)
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+
+  // Card colors
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+
+  // Popover colors
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  // Primary colors
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --primary-50: 217.2 91.2% 59.8%;
+  --primary-100: 214.3 94.6% 92.7%;
+  --primary-200: 213.3 96.9% 87.4%;
+  --primary-300: 211.7 96.4% 78.4%;
+  --primary-400: 213.1 93.9% 67.8%;
+  --primary-500: 221.2 83.2% 53.3%;
+  --primary-600: 221.2 83.2% 43.3%;
+  --primary-700: 224.3 76.3% 48%;
+  --primary-800: 225.9 70.7% 40.2%;
+  --primary-900: 224.4 64.3% 32.9%;
+
+  // Secondary colors
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+
+  // Muted colors
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  // Accent colors
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  // Semantic colors
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --success: 142.1 76.2% 36.3%;
+  --success-foreground: 355.7 100% 97.3%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 48 96% 89%;
+  --info: 207 90% 54%;
+  --info-foreground: 210 40% 98%;
+
+  // Border and input colors
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+
+  // Layout variables
+  --layout-gutter: 1rem;
+  --layout-gutter-sm: 0.5rem;
+  --layout-gutter-lg: 2rem;
+  --layout-content-width: 65ch;
+  --layout-sidebar-width: 16rem;
+  --layout-header-height: 4rem;
+  --layout-footer-height: 3rem;
+
+  // Component variables
+  --component-spacing-xs: 0.5rem;
+  --component-spacing-sm: 0.75rem;
+  --component-spacing-md: 1rem;
+  --component-spacing-lg: 1.5rem;
+  --component-spacing-xl: 2rem;
+  --component-border-radius-sm: 0.25rem;
+  --component-border-radius-md: 0.5rem;
+  --component-border-radius-lg: 0.75rem;
+  --component-border-width: 1px;
+
+  // Z-index stack
+  --z-negative: -1;
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-banner: 1200;
+  --z-overlay: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-skipLink: 1600;
+  --z-toast: 1700;
+  --z-tooltip: 1800;
+
+  // Animation
+  --transition-base: all 0.2s ease-in-out;
+  --transition-fast: all 0.15s ease-in-out;
+  --transition-slow: all 0.3s ease-in-out;
+}
+
+// Dark mode overrides
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 48%;
+}

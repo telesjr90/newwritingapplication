@@ -1,0 +1,202 @@
+.container {
+  padding: 1.5rem;
+  background-color: var(--mui-palette-background-default);
+}
+
+.tabs {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: 8px;
+  box-shadow: var(--mui-shadows-2);
+  margin-bottom: 1.5rem;
+
+  :global {
+    .MuiTab-root {
+      min-height: 64px;
+      text-transform: none;
+
+      .MuiSvgIcon-root {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .MuiTabs-indicator {
+      height: 3px;
+      border-radius: 1.5px;
+    }
+  }
+}
+
+.card {
+  height: 100%;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mui-shadows-4);
+  }
+
+  :global {
+    .MuiCardHeader-root {
+      padding: 1rem 1.5rem;
+    }
+
+    .MuiCardContent-root {
+      padding: 1.5rem;
+    }
+
+    .MuiListItem-root {
+      padding: 0.75rem 0;
+    }
+  }
+}
+
+.chart {
+  height: 300px;
+  margin: 1rem 0;
+}
+
+.themeStrength {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .strengthIndicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+}
+
+.characterRole {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  &.protagonist {
+    background-color: var(--mui-palette-primary-50);
+    color: var(--mui-palette-primary-main);
+  }
+
+  &.antagonist {
+    background-color: var(--mui-palette-error-50);
+    color: var(--mui-palette-error-main);
+  }
+
+  &.supporting {
+    background-color: var(--mui-palette-info-50);
+    color: var(--mui-palette-info-main);
+  }
+
+  &.minor {
+    background-color: var(--mui-palette-grey-100);
+    color: var(--mui-palette-grey-700);
+  }
+}
+
+.deviceType {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  background-color: var(--mui-palette-action-hover);
+  color: var(--mui-palette-text-primary);
+
+  .icon {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+  }
+}
+
+.statistics {
+  .statItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+
+    .label {
+      color: var(--mui-palette-text-secondary);
+    }
+
+    .value {
+      font-weight: 500;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .tabs {
+    :global {
+      .MuiTab-root {
+        min-height: 56px;
+        padding: 0.5rem;
+
+        .MuiSvgIcon-root {
+          margin-bottom: 0.25rem;
+        }
+      }
+    }
+  }
+
+  .card {
+    :global {
+      .MuiCardHeader-root {
+        padding: 1rem;
+      }
+
+      .MuiCardContent-root {
+        padding: 1rem;
+      }
+    }
+  }
+
+  .chart {
+    height: 250px;
+  }
+}
+
+// Dark mode adjustments
+:global(.dark-mode) {
+  .tabs {
+    background-color: var(--mui-palette-background-paper);
+  }
+
+  .card {
+    background-color: var(--mui-palette-background-paper);
+  }
+
+  .characterRole {
+    &.protagonist {
+      background-color: var(--mui-palette-primary-900);
+    }
+
+    &.antagonist {
+      background-color: var(--mui-palette-error-900);
+    }
+
+    &.supporting {
+      background-color: var(--mui-palette-info-900);
+    }
+
+    &.minor {
+      background-color: var(--mui-palette-grey-800);
+      color: var(--mui-palette-grey-300);
+    }
+  }
+
+  .deviceType {
+    background-color: var(--mui-palette-action-selected);
+  }
+}

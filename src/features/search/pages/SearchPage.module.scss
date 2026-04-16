@@ -1,0 +1,86 @@
+@import '../../../styles/abstracts/variables';
+@use '@/styles/abstracts/mixins' as *;
+
+.searchPage {
+  @include flex(column);
+  height: 100%;
+  background-color: var(--bg-primary);
+  padding: 24px;
+}
+
+.header {
+  @include flex(column, flex-start, stretch);
+  padding: variables.$spacing-lg;
+  background-color: var(--bg-secondary);
+  border-bottom: variables.$border-width solid var(--border-color);
+
+  .title {
+    @include heading-1;
+    margin-bottom: variables.$spacing-md;
+    color: var(--text-primary);
+  }
+}
+
+.content {
+  @include flex(column);
+  flex: 1;
+  overflow-y: auto;
+  padding: variables.$spacing-lg;
+  @include scrollbar;
+}
+
+.loading {
+  @include flex(row, center, center);
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: variables.$font-size-lg;
+}
+
+.empty {
+  @include flex(column, center, center);
+  flex: 1;
+  text-align: center;
+  color: var(--text-secondary);
+
+  h2 {
+    @include heading-2;
+    margin-bottom: variables.$spacing-sm;
+  }
+
+  p {
+    font-size: variables.$font-size-md;
+    max-width: 400px;
+  }
+}
+
+.searchContainer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.results {
+  margin-top: 24px;
+}
+
+.resultItem {
+  margin-bottom: 16px;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.relevance {
+  margin-top: 8px;
+  font-style: italic;
+}

@@ -1,0 +1,53 @@
+.header {
+  padding: 1rem 1.5rem;
+  background-color: var(--mui-palette-background-paper);
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--mui-palette-text-primary);
+}
+
+.refreshButton {
+  margin-left: 1rem;
+  color: var(--mui-palette-primary-main);
+
+  &:hover {
+    background-color: var(--mui-palette-action-hover);
+  }
+
+  &:disabled {
+    color: var(--mui-palette-action-disabled);
+  }
+}
+
+.progressContainer {
+  margin-top: 0.5rem;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--mui-palette-primary-light);
+
+  :global(.MuiLinearProgress-bar) {
+    background-color: var(--mui-palette-primary-main);
+  }
+}
+
+.progressText {
+  margin-top: 0.25rem;
+  color: var(--mui-palette-text-secondary);
+  font-size: 0.75rem;
+  text-align: center;
+  font-weight: 500;
+}

@@ -1,0 +1,143 @@
+@use '././styles/variables' as vars;
+@use '././styles/mixins' as mix;
+
+.suggestionsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.suggestionCard {
+  background: var(--surface-card);
+  border-radius: vars.$border-radius-lg;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: vars.$transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.contextInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contextIcon {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.suggestionType {
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-medium;
+  color: var(--text-secondary);
+}
+
+.confidence {
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  color: var(--success);
+  background: var(--success-light);
+  padding: vars.$spacing-xs vars.$spacing-sm;
+  border-radius: vars.$border-radius;
+}
+
+.cardContent {
+  color: var(--text-primary);
+  font-size: vars.$font-size-sm;
+  line-height: vars.$line-height-base;
+  margin-bottom: 1rem;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: vars.$border-width solid var(--border-subtle);
+}
+
+.applyButton,
+.dismissButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: vars.$spacing-sm vars.$spacing-md;
+  border-radius: vars.$border-radius;
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-medium;
+  transition: vars.$transition-base;
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+.applyButton {
+  background: var(--primary);
+  color: var(--white);
+
+  &:hover {
+    background: var(--primary-dark);
+  }
+}
+
+.dismissButton {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+
+  &:hover {
+    background: var(--surface-hover-dark);
+    color: var(--text-primary);
+  }
+}
+
+.loadingState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: vars.$spacing-xl;
+  text-align: center;
+  color: var(--text-secondary);
+  gap: 1rem;
+}
+
+.loadingSpinner {
+  width: 2rem;
+  height: 2rem;
+  border: vars.$border-width solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.errorState {
+  i {
+    font-size: 2rem;
+    color: var(--error);
+  }
+
+  p {
+    color: var(--error);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

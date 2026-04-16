@@ -1,0 +1,146 @@
+// Unit conversion functions
+@function rem($pixels) {
+  @return #{$pixels / 16}rem;
+}
+
+@function em($pixels) {
+  @return #{$pixels / 16}em;
+}
+
+// Color functions
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}
+
+@function darken($color, $amount) {
+  @return mix(black, $color, $amount);
+}
+
+@function lighten($color, $amount) {
+  @return mix(white, $color, $amount);
+}
+
+// Math functions
+@function value-clamp($min, $value, $max) {
+  @return if($value < $min, $min, if($value > $max, $max, $value));
+}
+
+@function pow($base, $exponent) {
+  $result: 1;
+  @for $_ from 1 through $exponent {
+    $result: $result * $base;
+  }
+  @return $result;
+}
+
+// String functions
+@function str-replace($string, $search, $replace: '') {
+  $index: str-index($string, $search);
+  @if $index {
+    @return str-slice($string, 1, $index - 1) + $replace + str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
+  }
+  @return $string;
+}
+
+// List functions
+@function first($list) {
+  @return nth($list, 1);
+}
+
+@function last($list) {
+  @return nth($list, length($list));
+}
+
+// Map functions
+@function map-deep-get($map, $keys...) {
+  @each $key in $keys {
+    $map: map-get($map, $key);
+  }
+  @return $map;
+}
+
+// Z-index function
+@function z($layer) {
+  $z-layers: (
+    negative: -1,
+    base: 0,
+    dropdown: 1000,
+    sticky: 1100,
+    banner: 1200,
+    overlay: 1300,
+    modal: 1400,
+    popover: 1500,
+    skipLink: 1600,
+    toast: 1700,
+    tooltip: 1800
+  );
+
+  @return map-get($z-layers, $layer);
+}
+
+// Spacing function
+@function spacing($multiplier) {
+  $base: 0.25rem; // 4px
+  @return $base * $multiplier;
+}
+
+// Grid functions
+@function grid-column($span, $columns: 12) {
+  @return percentage($span / $columns);
+}
+
+// Aspect ratio function
+@function aspect-ratio($width, $height) {
+  @return percentage($height / $width);
+}
+
+// Unit validation function
+@function is-valid-length($value) {
+  @return type-of($value) == 'number' and (unit($value) == 'px' or unit($value) == 'rem' or unit($value) == 'em' or unit($value) == '%');
+}
+
+// HSL to RGB function
+@function hsl-to-rgb($h, $s, $l) {
+  @if $s == 0 {
+    $r: $l * 255;
+    $g: $l * 255;
+    $b: $l * 255;
+  } @else {
+    @if $l < 0.5 {
+      $temp2: $l * (1 + $s);
+    } @else {
+      $temp2: ($l + $s) - ($l * $s);
+    }
+    $temp1: 2 * $l - $temp2;
+
+    $h: $h / 360;
+
+    $temp-r: $h + 0.333;
+    $temp-g: $h;
+    $temp-b: $h - 0.333;
+
+    @if $temp-r < 0 { $temp-r: $temp-r + 1; }
+    @if $temp-r > 1 { $temp-r: $temp-r - 1; }
+    @if $temp-g < 0 { $temp-g: $temp-g + 1; }
+    @if $temp-g > 1 { $temp-g: $temp-g - 1; }
+    @if $temp-b < 0 { $temp-b: $temp-b + 1; }
+    @if $temp-b > 1 { $temp-b: $temp-b - 1; }
+
+    $r: if($temp-r * 6 < 1, $temp1 + ($temp2 - $temp1) * 6 * $temp-r,
+      if($temp-r * 2 < 1, $temp2,
+        if($temp-r * 3 < 2, $temp1 + ($temp2 - $temp1) * (0.666 - $temp-r) * 6,
+          $temp1))) * 255;
+
+    $g: if($temp-g * 6 < 1, $temp1 + ($temp2 - $temp1) * 6 * $temp-g,
+      if($temp-g * 2 < 1, $temp2,
+        if($temp-g * 3 < 2, $temp1 + ($temp2 - $temp1) * (0.666 - $temp-g) * 6,
+          $temp1))) * 255;
+
+    $b: if($temp-b * 6 < 1, $temp1 + ($temp2 - $temp1) * 6 * $temp-b,
+      if($temp-b * 2 < 1, $temp2,
+        if($temp-b * 3 < 2, $temp1 + ($temp2 - $temp1) * (0.666 - $temp-b) * 6,
+          $temp1))) * 255;
+  }
+
+  @return rgb(round($r), round($g), round($b));
+}

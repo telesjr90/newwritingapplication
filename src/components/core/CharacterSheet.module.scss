@@ -1,0 +1,261 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.character-sheet {
+  @include mix.panel-base;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  @include mix.header-base;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+
+  .title-section {
+    @include mix.flex(row, space-between, center);
+
+    .character-name {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--text-color-primary);
+    }
+
+    .character-status {
+      @include mix.flex(row, center, center);
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--border-radius-sm);
+      font-size: var(--font-size-sm);
+
+      &.active {
+        background-color: color-mix(in srgb, var(--success-color) 10%, transparent);
+        color: var(--success-color);
+      }
+
+      &.inactive {
+        background-color: color-mix(in srgb, var(--error-color) 10%, transparent);
+        color: var(--error-color);
+      }
+    }
+  }
+
+  .meta-info {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-color-secondary);
+
+    .meta-item {
+      @include mix.flex(row, center, center);
+      gap: var(--spacing-xs);
+    }
+  }
+}
+
+.content {
+  @include mix.content-base;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+
+  .section {
+    @include mix.card-base;
+    margin-bottom: var(--spacing-md);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      @include mix.card-header;
+      padding: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+
+      .section-title {
+        font-size: var(--font-size-lg);
+        font-weight: 500;
+        color: var(--text-color-primary);
+      }
+    }
+
+    .section-content {
+      @include mix.card-content;
+      padding: var(--spacing-md);
+    }
+  }
+}
+
+.basic-info {
+  @include mix.grid(repeat(auto-fit, minmax(250px, 1fr)), var(--spacing-md));
+
+  .info-item {
+    @include mix.flex(column);
+    gap: var(--spacing-xs);
+
+    .label {
+      font-size: var(--font-size-sm);
+      color: var(--text-color-secondary);
+    }
+
+    .value {
+      font-size: var(--font-size-md);
+      color: var(--text-color-primary);
+    }
+  }
+}
+
+.attributes {
+  @include mix.grid(repeat(auto-fit, minmax(150px, 1fr)), var(--spacing-md));
+
+  .attribute-item {
+    @include mix.flex(column, center, center);
+    padding: var(--spacing-md);
+    background-color: var(--surface-background-alt);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+
+    .attribute-value {
+      font-size: var(--font-size-2xl);
+      font-weight: 600;
+      color: var(--text-color-primary);
+    }
+
+    .attribute-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-color-secondary);
+      margin-top: var(--spacing-xs);
+    }
+  }
+}
+
+.relationships {
+  .relationship-list {
+    @include mix.flex(column);
+    gap: var(--spacing-sm);
+
+    .relationship-item {
+      @include mix.flex(row, space-between, center);
+      padding: var(--spacing-sm);
+      background-color: var(--surface-background-alt);
+      border-radius: var(--border-radius-sm);
+
+      .relationship-info {
+        @include mix.flex(column);
+        gap: var(--spacing-xxs);
+
+        .character-link {
+          font-weight: 500;
+          color: var(--text-color-primary);
+        }
+
+        .relationship-type {
+          font-size: var(--font-size-sm);
+          color: var(--text-color-secondary);
+        }
+      }
+
+      .relationship-strength {
+        @include mix.flex(row, center, center);
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--border-radius-sm);
+        font-size: var(--font-size-sm);
+
+        &.strong {
+          background-color: color-mix(in srgb, var(--success-color) 10%, transparent);
+          color: var(--success-color);
+        }
+
+        &.neutral {
+          background-color: color-mix(in srgb, var(--warning-color) 10%, transparent);
+          color: var(--warning-color);
+        }
+
+        &.hostile {
+          background-color: color-mix(in srgb, var(--error-color) 10%, transparent);
+          color: var(--error-color);
+        }
+      }
+    }
+  }
+}
+
+.character-arc {
+  .arc-timeline {
+    @include mix.flex(column);
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--border-color);
+    }
+
+    .arc-event {
+      @include mix.flex(row);
+      gap: var(--spacing-md);
+      padding-left: var(--spacing-lg);
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -4px;
+        top: 8px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+      }
+
+      .event-content {
+        @include mix.flex(column);
+        gap: var(--spacing-xs);
+
+        .event-title {
+          font-weight: 500;
+          color: var(--text-color-primary);
+        }
+
+        .event-description {
+          font-size: var(--font-size-sm);
+          color: var(--text-color-secondary);
+        }
+
+        .event-impact {
+          font-size: var(--font-size-sm);
+          font-style: italic;
+          color: var(--text-color-secondary);
+        }
+      }
+    }
+  }
+}
+
+.notes {
+  .note-editor {
+    width: 100%;
+    min-height: 150px;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    color: var(--text-color-primary);
+    background-color: var(--surface-background);
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+  }
+}

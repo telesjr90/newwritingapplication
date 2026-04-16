@@ -1,0 +1,31 @@
+.container {
+  padding: 2rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--mui-palette-error-main);
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.description {
+  margin: 0;
+  color: var(--mui-palette-text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}

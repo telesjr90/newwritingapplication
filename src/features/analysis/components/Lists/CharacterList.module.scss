@@ -1,0 +1,49 @@
+.container {
+  height: 100%;
+  overflow: auto;
+}
+
+.title {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.list {
+  padding: 0;
+}
+
+.listItem {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.characterInfo {
+  width: 100%;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.trait {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.relationships {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.relationship {
+  margin-left: 0.5rem;
+}

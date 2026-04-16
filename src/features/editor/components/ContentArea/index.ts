@@ -1,0 +1,2 @@
+export { ContentArea } from './ContentArea';
+

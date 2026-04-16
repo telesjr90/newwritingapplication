@@ -1,0 +1,2 @@
+[Content: A carefully crafted text with known character counts and relationship patterns]
+// Note: Actual content would be structured for consistent performance testing 

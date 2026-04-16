@@ -1,0 +1,61 @@
+.container {
+  width: 100%;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  .value {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+}
+
+.progressBar {
+  width: 100%;
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+
+  &.sm {
+    height: 4px;
+  }
+
+  &.md {
+    height: 6px;
+  }
+
+  &.lg {
+    height: 8px;
+  }
+}
+
+.fill {
+  height: 100%;
+  transition: width 0.3s ease;
+
+  &.primary {
+    background-color: var(--primary);
+  }
+
+  &.secondary {
+    background-color: var(--secondary);
+  }
+
+  &.success {
+    background-color: var(--success);
+  }
+
+  &.warning {
+    background-color: var(--warning);
+  }
+
+  &.error {
+    background-color: var(--error);
+  }
+}

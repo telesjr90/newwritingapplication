@@ -1,0 +1,108 @@
+@use '@/styles/abstracts' as *;
+
+.root {
+  @include flex(column, flex-start, stretch);
+  min-height: 100vh;
+  background-color: var(--background-default);
+}
+
+.header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--divider);
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+}
+
+.headerContent {
+  @include flex(row, space-between, center);
+  min-height: 64px;
+  padding: $spacing-sm 0;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.actions {
+  @include flex(row, flex-end, center);
+  gap: $spacing-sm;
+}
+
+.actionButton {
+  color: var(--text-secondary);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.content {
+  flex: 1;
+  padding: $spacing-lg 0;
+
+  @include mobile {
+    padding: $spacing-md 0;
+  }
+}
+
+.tabs {
+  margin-bottom: $spacing-lg;
+  background-color: var(--surface);
+}
+
+.tabList {
+  min-height: 48px;
+
+  :global {
+    .MuiTab-root {
+      min-height: 48px;
+      font-weight: $font-weight-medium;
+      font-size: $font-size-sm;
+
+      &.Mui-selected {
+        color: var(--primary);
+      }
+    }
+
+    .MuiTabs-indicator {
+      background-color: var(--primary);
+    }
+  }
+}
+
+.panel {
+  background-color: var(--surface);
+  padding: $spacing-lg;
+  height: 100%;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.panelTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+  margin: 0 0 $spacing-lg;
+
+  @include mobile {
+    margin-bottom: $spacing-md;
+  }
+}
+
+.history {
+  min-height: 150px;
+  @include flex(column, center, center);
+}
+
+.noData {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  margin: 0;
+}

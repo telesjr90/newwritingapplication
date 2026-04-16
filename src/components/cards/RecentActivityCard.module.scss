@@ -1,0 +1,59 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+
+.activityCard {
+  @include flex(row, flex-start, flex-start);
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: $border-radius;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: var(--bg-secondary);
+  }
+}
+
+.icon {
+  @include flex(row, center, center);
+  width: 32px;
+  height: 32px;
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  border-radius: $border-radius;
+  font-size: $font-size-lg;
+}
+
+.content {
+  @include flex(column);
+  gap: $spacing-xs;
+  flex: 1;
+}
+
+.header {
+  @include flex(row, space-between, center);
+  gap: $spacing-sm;
+}
+
+.project {
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+}
+
+.timestamp {
+  font-size: $font-size-sm;
+  color: var(--text-secondary);
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.user {
+  font-size: $font-size-sm;
+  color: var(--text-secondary);
+  font-style: italic;
+}

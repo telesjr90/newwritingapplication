@@ -1,0 +1,124 @@
+{
+  "domains": [
+    {
+      "id": "domain1",
+      "name": "User Management",
+      "type": "core",
+      "attributes": {
+        "complexity": 0.7,
+        "stability": 0.8
+      },
+      "relationships": ["domain2", "domain3"],
+      "metrics": {
+        "stability": 0.8,
+        "cohesion": 0.75,
+        "coupling": 0.3,
+        "complexity": 0.7,
+        "coverage": 0.85
+      }
+    },
+    {
+      "id": "domain2",
+      "name": "Authentication",
+      "type": "security",
+      "attributes": {
+        "complexity": 0.6,
+        "stability": 0.9
+      },
+      "relationships": ["domain1"],
+      "metrics": {
+        "stability": 0.9,
+        "cohesion": 0.85,
+        "coupling": 0.2,
+        "complexity": 0.6,
+        "coverage": 0.9
+      }
+    },
+    {
+      "id": "domain3",
+      "name": "Profile Management",
+      "type": "feature",
+      "attributes": {
+        "complexity": 0.5,
+        "stability": 0.75
+      },
+      "relationships": ["domain1", "domain4"],
+      "metrics": {
+        "stability": 0.75,
+        "cohesion": 0.7,
+        "coupling": 0.4,
+        "complexity": 0.5,
+        "coverage": 0.8
+      }
+    }
+  ],
+  "processes": [
+    {
+      "id": "process1",
+      "name": "User Registration",
+      "type": "workflow",
+      "parentIds": [],
+      "attributes": {
+        "duration": 300,
+        "complexity": 0.6
+      }
+    },
+    {
+      "id": "process2",
+      "name": "Authentication Flow",
+      "type": "security",
+      "parentIds": ["process1"],
+      "attributes": {
+        "duration": 200,
+        "complexity": 0.7
+      }
+    }
+  ],
+  "processEdges": [
+    {
+      "source": "process1",
+      "target": "process2",
+      "type": "flow",
+      "attributes": {
+        "latency": 100,
+        "reliability": 0.95
+      }
+    }
+  ],
+  "beliefs": [
+    {
+      "id": "belief1",
+      "name": "User Privacy",
+      "type": "core",
+      "certainty": 0.9,
+      "influence": 0.8,
+      "attributes": {
+        "priority": "high",
+        "impact": "critical"
+      }
+    },
+    {
+      "id": "belief2",
+      "name": "Security First",
+      "type": "principle",
+      "certainty": 0.85,
+      "influence": 0.9,
+      "attributes": {
+        "priority": "high",
+        "impact": "critical"
+      }
+    }
+  ],
+  "beliefEdges": [
+    {
+      "source": "belief1",
+      "target": "belief2",
+      "strength": 0.8,
+      "type": "supports",
+      "attributes": {
+        "confidence": 0.85,
+        "evidence": "strong"
+      }
+    }
+  ]
+} 

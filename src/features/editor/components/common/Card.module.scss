@@ -1,0 +1,38 @@
+.card {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: box-shadow 0.2s ease-in-out;
+
+  &.elevation {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+
+    &.elevation0 {
+      box-shadow: none;
+    }
+
+    &.elevation1 {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    }
+
+    &.elevation2 {
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    &.elevation3 {
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.10);
+    }
+
+    &.elevation4 {
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  &.outlined {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  &.noPadding {
+    padding: 0;
+  }
+}

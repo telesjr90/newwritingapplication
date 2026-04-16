@@ -1,0 +1,26 @@
+{
+  "domains": [
+    {
+      "id": "core",
+      "name": "Core Domain",
+      "type": "entity",
+      "attributes": {
+        "complexity": 0.8,
+        "stability": 0.9,
+        "importance": 0.9,
+        "maturity": 0.8
+      }
+    },
+    {
+      "id": "support1",
+      "name": "Support Domain 1",
+      "type": "process",
+      "attributes": {
+        "complexity": 0.5,
+        "stability": 0.7,
+        "importance": 0.6,
+        "maturity": 0.7
+      }
+    }
+  ]
+} 

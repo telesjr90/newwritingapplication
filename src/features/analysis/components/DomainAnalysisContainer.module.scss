@@ -1,0 +1,24 @@
+@import '././styles/variables';
+@import '././styles/mixins';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.graphContainer {
+  width: 100%;
+  height: 600px;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  box-shadow: $box-shadow-sm;
+  padding: 1rem;
+  overflow: hidden;
+}

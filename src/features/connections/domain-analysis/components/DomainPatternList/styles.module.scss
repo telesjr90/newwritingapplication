@@ -1,0 +1,107 @@
+.container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0 0 16px;
+}
+
+.patternList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pattern {
+  padding: 16px;
+  border-radius: 6px;
+  background: #f8fafc;
+
+  &.positive {
+    border-left: 4px solid #22c55e;
+
+    .patternIcon {
+      color: #22c55e;
+    }
+  }
+
+  &.negative {
+    border-left: 4px solid #ef4444;
+
+    .patternIcon {
+      color: #ef4444;
+    }
+  }
+}
+
+.patternHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.patternIcon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.patternName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a202c;
+  margin: 0;
+}
+
+.patternDescription {
+  color: #4a5568;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.remediation {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.remediationLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3b82f6;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.remediationText {
+  color: #4a5568;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 48px 24px;
+  color: #64748b;
+  font-size: 14px;
+
+  p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,236 @@
+@import '@/styles/abstracts/variables';
+
+.editorContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--background-paper);
+}
+
+.mainPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.contentArea {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--background-paper);
+}
+
+.statsPanel {
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--background-paper);
+  overflow-y: auto;
+}
+
+.editorContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--background-paper);
+}
+
+.editor {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+
+  :global {
+    .monaco-editor {
+      position: absolute !important;
+      left: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100% !important;
+      height: 100% !important;
+
+      .monaco-editor-background,
+      .margin-view-overlays,
+      .margin {
+        background-color: var(--background-paper) !important;
+      }
+
+      .cursor-container {
+        visibility: visible !important;
+        display: block !important;
+        position: absolute !important;
+        z-index: 5000 !important;
+      }
+
+      .cursor {
+        background-color: var(--text-primary) !important;
+        border-color: var(--text-primary) !important;
+        color: var(--text-primary) !important;
+        width: 2px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        position: absolute !important;
+        z-index: 5000 !important;
+      }
+
+      .selected-text {
+        background-color: var(--primary-light) !important;
+      }
+
+      .view-overlays {
+        z-index: 4000 !important;
+
+        .current-line {
+          border: none !important;
+          background-color: var(--background-hover) !important;
+        }
+      }
+
+      .view-lines {
+        position: relative !important;
+        z-index: 1 !important;
+
+        .view-line {
+          position: relative !important;
+          transform: translateZ(0) !important;
+          -webkit-font-smoothing: antialiased !important;
+          -moz-osx-font-smoothing: grayscale !important;
+
+          * {
+            text-shadow: none !important;
+            transform: translateZ(0) !important;
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+          }
+
+          span {
+            font-family: inherit !important;
+            transform: translateZ(0) !important;
+            position: static !important;
+            display: inline !important;
+
+            &::before,
+            &::after {
+              display: none !important;
+              content: none !important;
+            }
+          }
+        }
+      }
+
+      .lines-content {
+        will-change: transform !important;
+        transform-style: flat !important;
+
+        .view-line {
+          position: relative !important;
+          transform: translateZ(0) !important;
+
+          span {
+            position: static !important;
+            display: inline !important;
+            transform: none !important;
+            transform-style: flat !important;
+          }
+        }
+      }
+
+      .monaco-scrollable-element {
+        .scrollbar {
+          background: transparent !important;
+          &.vertical {
+            width: 8px !important;
+            .slider {
+              width: 8px !important;
+              background: var(--scrollbar-thumb) !important;
+              &:hover {
+                background: var(--scrollbar-thumb-hover) !important;
+              }
+            }
+          }
+          &.horizontal {
+            height: 8px !important;
+            .slider {
+              height: 8px !important;
+              background: var(--scrollbar-thumb) !important;
+              &:hover {
+                background: var(--scrollbar-thumb-hover) !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.bottomPanel {
+  height: 24px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--background-paper);
+}
+
+// Focus mode styles
+.focusMode {
+  .statsPanel {
+    display: none;
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+}
+
+.fileUploadOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal);
+}
+
+.fileUploadContainer {
+  background-color: var(--background-paper);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: var(--background-hover);
+    color: var(--text-primary);
+  }
+}

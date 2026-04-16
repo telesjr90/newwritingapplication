@@ -1,0 +1,373 @@
+@import '././styles/variables';
+@import '././styles/mixins';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--background-color);
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-md;
+
+  &.loading {
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  &.error {
+    align-items: center;
+    justify-content: center;
+    color: var(--error-color);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: $border-radius-sm;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section {
+  .title {
+    margin: 0 0 1rem;
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+}
+
+// Story Points
+.pointsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.pointCard {
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+
+  h4 {
+    margin: 0 0 0.5rem;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+  }
+}
+
+// Character Journeys
+.journeysList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.journeyItem {
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+
+  &.selected {
+    border-color: var(--primary-color);
+    box-shadow: $box-shadow-sm;
+  }
+
+  h4 {
+    margin: 0 0 0.75rem;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+}
+
+.journeyTimeline {
+  position: relative;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 1rem 0;
+}
+
+.journeyState {
+  position: absolute;
+  transform: translateX(-50%);
+
+  .stateDot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+  }
+
+  .stateLabel {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    color: var(--text-color-secondary);
+  }
+}
+
+// Throughlines
+.throughlinesList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.throughlineItem {
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+
+  &.selected {
+    border-color: var(--primary-color);
+    box-shadow: $box-shadow-sm;
+  }
+
+  h4 {
+    margin: 0 0 0.75rem;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+}
+
+.throughlineProgression {
+  position: relative;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 1rem 0;
+}
+
+.milestone {
+  position: absolute;
+  transform: translateX(-50%);
+
+  .milestoneDot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+  }
+
+  .milestoneLabel {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    color: var(--text-color-secondary);
+  }
+}
+
+// Themes
+.themesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.themeCard {
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+
+  &.selected {
+    border-color: var(--primary-color);
+    box-shadow: $box-shadow-sm;
+  }
+
+  h4 {
+    margin: 0 0 0.75rem;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+}
+
+.themeOccurrences {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.occurrence {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+
+  .occurrenceType {
+    color: var(--text-color);
+  }
+
+  .occurrenceStrength {
+    color: var(--text-color-secondary);
+  }
+}
+
+// Consistency Issues
+.issuesList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issueItem {
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+
+  &.selected {
+    border-color: var(--primary-color);
+    box-shadow: $box-shadow-sm;
+  }
+
+  &.high {
+    border-left: 4px solid var(--error-color);
+  }
+
+  &.medium {
+    border-left: 4px solid var(--warning-color);
+  }
+
+  &.low {
+    border-left: 4px solid var(--success-color);
+  }
+}
+
+.issueHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+
+  h4 {
+    margin: 0;
+    color: var(--text-color);
+    font-weight: 500;
+  }
+
+  .severity {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: $border-radius-sm;
+    background-color: var(--background-color);
+    color: var(--text-color-secondary);
+  }
+}
+
+.issueLocations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+
+  .location {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: $border-radius-sm;
+    background-color: var(--background-color);
+    color: var(--text-color-secondary);
+  }
+}
+
+.issueSuggestions {
+  margin-top: 1rem;
+
+  h5 {
+    margin: 0 0 0.5rem;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.5rem;
+
+    li {
+      color: var(--text-color-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

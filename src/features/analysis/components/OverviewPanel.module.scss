@@ -1,0 +1,33 @@
+@use '@/styles/abstracts/variables' as var;
+@use '@/styles/abstracts/mixins' as mix;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var.$spacing-md;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var.$spacing-md;
+}
+
+.metric {
+  padding: var.$spacing-md;
+  background-color: var(--bg-primary);
+  border-radius: var.$border-radius-md;
+  border: 1px solid var(--border-color);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: var.$font-size-sm;
+  margin-bottom: var.$spacing-xs;
+}
+
+.value {
+  color: var(--text-primary);
+  font-size: var.$font-size-xl;
+  font-weight: var.$font-weight-bold;
+}

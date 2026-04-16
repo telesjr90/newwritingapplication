@@ -1,0 +1,78 @@
+.container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0 0 4px;
+}
+
+.description {
+  color: #64748b;
+  margin: 0;
+}
+
+.refreshButton {
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #2563eb;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.metric {
+  text-align: center;
+}
+
+.metricLabel {
+  color: #64748b;
+  margin: 0 0 4px;
+}
+
+.metricValue {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+
+  &.success {
+    color: #22c55e;
+  }
+
+  &.warning {
+    color: #eab308;
+  }
+
+  &.error {
+    color: #ef4444;
+  }
+}

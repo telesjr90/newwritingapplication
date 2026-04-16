@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.card {
+  @include mix.card-base;
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+.error {
+  @include mix.card-base;
+  padding: var(--spacing-md);
+  margin: var(--spacing-md);
+  background-color: rgba(var(--error-color-rgb), 0.1);
+  color: var(--error-color);
+}

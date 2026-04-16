@@ -1,0 +1,113 @@
+.plotOutline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  gap: 1rem;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+  }
+
+  .content {
+    display: flex;
+    gap: 2rem;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    .acts {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-right: 1rem;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--background-secondary);
+        border-radius: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 4px;
+      }
+    }
+
+    .act {
+      background-color: var(--background-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+
+      .actHeader {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .scenes {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+
+        .scene {
+          background-color: var(--background-tertiary);
+          transition: all 0.2s ease;
+          cursor: pointer;
+
+          &:hover {
+            transform: translateX(4px);
+          }
+
+          &[data-selected="true"] {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark theme support
+:global(.dark) {
+  .plotOutline {
+    --background-primary: var(--dark-background);
+    --background-secondary: var(--dark-surface);
+    --background-tertiary: var(--dark-surface-elevated);
+    --border-color: var(--dark-border);
+    --scrollbar-thumb: var(--dark-scrollbar);
+  }
+}
+
+// Light theme support
+:global(.light) {
+  .plotOutline {
+    --background-primary: var(--light-background);
+    --background-secondary: var(--light-surface);
+    --background-tertiary: var(--light-surface-elevated);
+    --border-color: var(--light-border);
+    --scrollbar-thumb: var(--light-scrollbar);
+  }
+}

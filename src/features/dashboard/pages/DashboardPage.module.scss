@@ -1,0 +1,109 @@
+@use '@/styles/abstracts/variables' as var;
+@use '@/styles/abstracts/mixins' as mix;
+
+.dashboard {
+  @include mix.flex(column);
+  height: 100%;
+  padding: var.$spacing-lg;
+  gap: var.$spacing-lg;
+}
+
+.header {
+  @include mix.flex(row, space-between, center);
+
+  .title {
+    @include mix.heading-1;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .headerButtons {
+    @include mix.flex(row);
+    gap: var.$spacing-md;
+  }
+
+  .newProjectButton {
+    @include mix.button-base;
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+    padding: var.$spacing-sm var.$spacing-md;
+    border-radius: var.$border-radius;
+    font-weight: var.$font-weight-medium;
+    transition: var.$transition-base;
+
+    &:hover {
+      background-color: var(--primary-color-dark);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.content {
+  @include mix.flex(column);
+  gap: var.$spacing-xl;
+  flex: 1;
+}
+
+.sectionTitle {
+  @include mix.heading-2;
+  color: var(--text-primary);
+  margin: 0 0 var.$spacing-md;
+}
+
+.statsSection {
+  width: 100%;
+  margin-bottom: var.$spacing-xl;
+
+  .statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var.$spacing-md;
+    width: 100%;
+
+    @include mix.mobile {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var.$spacing-xl;
+  flex: 1;
+
+  @include mix.mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projectsSection {
+  .projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var.$spacing-md;
+  }
+}
+
+.activitySection {
+  .activityList {
+    @include mix.flex(column);
+    gap: var.$spacing-md;
+    height: 100%;
+    overflow-y: auto;
+    @include mix.scrollbar;
+  }
+}
+
+.loading {
+  @include mix.flex(row, center, center);
+  color: var(--text-secondary);
+  padding: var.$spacing-xl;
+  background-color: var(--bg-surface);
+  border-radius: var.$border-radius;
+  font-size: var.$font-size-sm;
+}

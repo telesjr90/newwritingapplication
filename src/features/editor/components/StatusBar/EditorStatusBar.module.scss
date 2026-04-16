@@ -1,0 +1,81 @@
+.statusBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+}
+
+.statsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--background-default);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+.statItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.value {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.error {
+  color: var(--error);
+  padding: 0.5rem;
+  border-radius: var(--border-radius);
+  background-color: var(--error-light);
+  font-size: 0.875rem;
+  margin-top: auto;
+}
+
+.position {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: var(--background-default);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: var(--background-default);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+
+  &.connected {
+    color: var(--success);
+  }
+
+  &.disconnected {
+    color: var(--error);
+  }
+}

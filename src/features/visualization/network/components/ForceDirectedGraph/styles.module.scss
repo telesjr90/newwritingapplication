@@ -1,0 +1,64 @@
+.container {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  svg {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.node {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  circle {
+    stroke: #fff;
+    stroke-width: 2px;
+  }
+}
+
+.nodeLabel {
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  fill: #2d3748;
+}
+
+.link {
+  transition: stroke-width 0.2s ease-in-out;
+
+  &:hover {
+    stroke-width: 4px !important;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  padding: 8px 12px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 10px;
+  }
+
+  .nodeLabel {
+    font-size: 10px;
+  }
+}

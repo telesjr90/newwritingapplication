@@ -1,0 +1,183 @@
+@import '././styles/variables';
+@import '././styles/mixins';
+
+.container {
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  border: 1px solid var(--border-color);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: $border-radius-sm;
+
+  &:hover {
+    background-color: var(--hover-color);
+  }
+}
+
+.form {
+  margin-bottom: 2rem;
+}
+
+.formRow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup {
+  flex: 1;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 0.875rem;
+  }
+
+  select,
+  input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: $border-radius-sm;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 0.875rem;
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.addButton {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: var(--text-color-inverse);
+  border: none;
+  border-radius: $border-radius-sm;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--primary-color-dark);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.traitsList {
+  h4 {
+    margin: 0 0 1rem;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+.noTraits {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.traitsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.traitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--background-color);
+  border-radius: $border-radius-sm;
+  border: 1px solid var(--border-color);
+}
+
+.traitContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.traitType {
+  font-size: 0.75rem;
+  color: var(--text-color-secondary);
+  text-transform: uppercase;
+}
+
+.traitValue {
+  color: var(--text-color);
+  font-size: 0.875rem;
+}
+
+.confidenceBar {
+  height: 4px;
+  background-color: var(--border-color);
+  border-radius: $border-radius-sm;
+  overflow: hidden;
+}
+
+.confidenceLevel {
+  height: 100%;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: $border-radius-sm;
+  line-height: 1;
+
+  &:hover {
+    background-color: var(--hover-color);
+    color: var(--error-color);
+  }
+}

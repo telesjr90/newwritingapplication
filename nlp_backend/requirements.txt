@@ -1,0 +1,8 @@
+fastapi==0.68.1
+uvicorn==0.15.0
+spacy==3.2.0
+transformers==4.11.3
+torch==1.9.1
+pydantic==1.8.2
+python-multipart==0.0.5
+en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.2.0/en_core_web_lg-3.2.0.tar.gz

@@ -1,0 +1,64 @@
+.force-directed-graph {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.force-directed-graph svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.force-directed-graph .node {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.force-directed-graph .node:hover {
+    transform: scale(1.1);
+}
+
+.force-directed-graph .node circle {
+    stroke: #fff;
+    stroke-width: 2px;
+}
+
+.force-directed-graph .node text {
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.force-directed-graph line {
+    transition: stroke-width 0.2s ease-in-out;
+}
+
+.force-directed-graph line:hover {
+    stroke-width: 4px !important;
+}
+
+.force-directed-graph .tooltip {
+    position: absolute;
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+    opacity: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .force-directed-graph {
+        padding: 10px;
+    }
+
+    .force-directed-graph .node text {
+        font-size: 10px;
+    }
+} 

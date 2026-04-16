@@ -1,0 +1,1 @@
+export type Memoizable = string | number | boolean | object | any[]; 

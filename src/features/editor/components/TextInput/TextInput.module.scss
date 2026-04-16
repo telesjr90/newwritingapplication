@@ -1,0 +1,165 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.container {
+  @include mix.flex(column);
+  gap: var(--spacing-xxs);
+  width: 100%;
+
+  &.inline {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-sm);
+
+    .label {
+      flex-shrink: 0;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.uploadArea {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  background-color: var(--surface-background);
+  transition: all var(--transition-normal);
+
+  &:hover {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 5%, transparent);
+  }
+
+  &.dragActive {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+}
+
+.uploadHeader {
+  @include mix.flex(row, space-between, center);
+  margin-bottom: var(--spacing-md);
+
+  h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-color-primary);
+    margin: 0;
+  }
+}
+
+.uploadButton {
+  @include mix.button-base;
+  background-color: var(--primary-color);
+  color: var(--primary-contrast-text);
+
+  &:hover {
+    background-color: var(--primary-hover-color);
+  }
+}
+
+.textArea {
+  width: 100%;
+  min-height: 150px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--surface-background);
+  color: var(--text-color-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--text-color-placeholder);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--border-color-hover);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 25%, transparent);
+  }
+
+  &:disabled {
+    background-color: var(--surface-background-disabled);
+    border-color: var(--border-color-disabled);
+    color: var(--text-color-disabled);
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: var(--error-color);
+
+    &:focus {
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--error-color) 25%, transparent);
+    }
+  }
+
+  &.success {
+    border-color: var(--success-color);
+
+    &:focus {
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--success-color) 25%, transparent);
+    }
+  }
+}
+
+.actions {
+  @include mix.flex(row, flex-end, center);
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.analyzeButton {
+  @include mix.button-base;
+  background-color: var(--primary-color);
+  color: var(--primary-contrast-text);
+  min-width: 120px;
+
+  &:hover:not(:disabled) {
+    background-color: var(--primary-hover-color);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Dark theme adjustments
+:global([data-theme='dark']) {
+  .uploadArea {
+    background-color: var(--surface-background-dark);
+    border-color: var(--border-color-dark);
+
+    &:hover {
+      border-color: var(--primary-color);
+      background-color: color-mix(in srgb, var(--primary-color) 5%, transparent);
+    }
+  }
+
+  .textArea {
+    background-color: var(--surface-background-dark);
+    color: var(--text-color-dark);
+    border-color: var(--border-color-dark);
+
+    &::placeholder {
+      color: var(--text-color-placeholder-dark);
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--border-color-hover-dark);
+    }
+
+    &:disabled {
+      background-color: var(--surface-background-disabled-dark);
+      border-color: var(--border-color-disabled-dark);
+      color: var(--text-color-disabled-dark);
+    }
+  }
+}

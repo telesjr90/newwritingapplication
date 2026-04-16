@@ -1,0 +1,39 @@
+@import '@/styles/abstracts/variables';
+@import '@/styles/abstracts/mixins';
+
+.upload-area {
+  padding: $spacing-md;
+  border: 1px dashed $color-border;
+  border-radius: $border-radius-sm;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &.is-dragging {
+    border-color: $color-primary;
+    background: $color-primary-light;
+  }
+
+  &__instructions {
+    margin-top: $spacing-sm;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.error-message {
+  margin-top: $spacing-sm;
+  color: $color-error;
+  font-size: $font-size-sm;
+}

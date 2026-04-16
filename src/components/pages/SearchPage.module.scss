@@ -1,0 +1,195 @@
+@use 'sass:color';
+@use '././styles/variables' as vars;
+@use '././styles/mixins' as mix;
+
+.searchPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: vars.$spacing-md;
+  gap: vars.$spacing-lg;
+  overflow-y: auto;
+  @include mix.scrollbar;
+
+  @include mix.mobile {
+    padding: vars.$spacing-sm;
+    gap: vars.$spacing-md;
+  }
+
+  .searchContainer {
+    margin-bottom: 20px;
+  }
+
+  .resultsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: vars.$spacing-md;
+  border-bottom: vars.$border-width solid var(--border-color);
+
+  h1 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+.searchBar {
+  display: flex;
+  gap: vars.$spacing-md;
+  align-items: center;
+
+  .searchInput {
+    flex: 1;
+    position: relative;
+
+    input {
+      width: 100%;
+      padding: vars.$spacing-sm vars.$spacing-xl vars.$spacing-sm vars.$spacing-xl;
+      border: vars.$border-width solid var(--border-color);
+      border-radius: vars.$border-radius;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: 1em;
+
+      &:focus {
+        outline: none;
+        border-color: vars.$primary-color;
+      }
+    }
+
+    .searchIcon {
+      position: absolute;
+      left: vars.$spacing-sm;
+      top: 50%;
+      transform: translateY(-50%);
+      color: vars.$secondary-color;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  gap: vars.$spacing-sm;
+  flex-wrap: wrap;
+
+  select {
+    padding: vars.$spacing-sm;
+    border: vars.$border-width solid var(--border-color);
+    border-radius: vars.$border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: vars.$primary-color;
+    }
+  }
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-md;
+}
+
+.resultCard {
+  background-color: var(--bg-color);
+  border: vars.$border-width solid var(--border-color);
+  border-radius: vars.$border-radius;
+  padding: vars.$spacing-md;
+  transition: vars.$transition-base;
+
+  &:hover {
+    border-color: vars.$primary-color;
+    box-shadow: vars.$shadow-sm;
+  }
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: vars.$spacing-sm;
+
+  h3 {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-color);
+  }
+}
+
+.resultType {
+  padding: vars.$spacing-xs vars.$spacing-sm;
+  border-radius: vars.$border-radius;
+  font-size: 0.9em;
+  font-weight: 500;
+  background-color: color.adjust(vars.$primary-color, $alpha: -0.9);
+  color: vars.$primary-color;
+}
+
+.resultContent {
+  color: var(--text-color);
+  margin-bottom: vars.$spacing-sm;
+  line-height: 1.5;
+
+  .highlight {
+    background-color: color.adjust(vars.$warning-color, $alpha: -0.8);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+}
+
+.resultMeta {
+  display: flex;
+  gap: vars.$spacing-md;
+  color: vars.$secondary-color;
+  font-size: 0.9em;
+}
+
+.resultActions {
+  display: flex;
+  gap: vars.$spacing-sm;
+  justify-content: flex-end;
+  margin-top: vars.$spacing-sm;
+
+  button {
+    padding: vars.$spacing-xs vars.$spacing-sm;
+    border: vars.$border-width solid var(--border-color);
+    border-radius: vars.$border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: vars.$transition-base;
+
+    &:hover {
+      border-color: vars.$primary-color;
+      color: vars.$primary-color;
+    }
+  }
+
+  .viewButton {
+    background-color: color.adjust(vars.$primary-color, $alpha: -0.9);
+    border-color: vars.$primary-color;
+    color: vars.$primary-color;
+
+    &:hover {
+      background-color: color.adjust(vars.$primary-color, $alpha: -0.8);
+    }
+  }
+}
+
+.noResults {
+  text-align: center;
+  color: vars.$secondary-color;
+  padding: vars.$spacing-xl;
+  font-size: 1.1em;
+}

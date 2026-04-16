@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["domains", "archetypes", "themes", "patterns"],
+  "properties": {
+    "domains": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-zA-Z]+$": {
+          "type": "object",
+          "required": ["description", "characteristics", "examples"],
+          "properties": {
+            "description": { "type": "string" },
+            "characteristics": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "examples": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "archetypes": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-zA-Z]+$": {
+          "type": "object",
+          "required": ["description", "traits", "functions", "relationships"],
+          "properties": {
+            "description": { "type": "string" },
+            "traits": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "functions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "relationships": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z]+$": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-zA-Z]+$": {
+          "type": "object",
+          "required": ["description", "variations", "counterpoints", "examples"],
+          "properties": {
+            "description": { "type": "string" },
+            "variations": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "counterpoints": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "examples": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "required": ["goals", "throughlines", "journeys"],
+      "properties": {
+        "goals": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z]+$": {
+              "type": "object",
+              "required": ["description", "indicators", "components"],
+              "properties": {
+                "description": { "type": "string" },
+                "indicators": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "components": {
+                  "type": "object",
+                  "required": ["requirements", "consequences", "costs", "dividends"],
+                  "properties": {
+                    "requirements": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "consequences": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "costs": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "dividends": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "throughlines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "journeys": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z]+$": {
+              "type": "object",
+              "required": ["stages", "signposts"],
+              "properties": {
+                "stages": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "signposts": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+} 

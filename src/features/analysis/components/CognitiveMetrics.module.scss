@@ -1,0 +1,109 @@
+@import '././styles/variables';
+@import '././styles/mixins';
+
+.container {
+  background-color: var(--card-background);
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-sm;
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.metricCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background-color: var(--background-secondary);
+  border-radius: $border-radius-lg;
+}
+
+.metricInfo {
+  flex: 1;
+}
+
+.metricHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metricLabel {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.metricValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &.high {
+    color: var(--emerald-600);
+  }
+
+  &.medium {
+    color: var(--amber-600);
+  }
+
+  &.low {
+    color: var(--rose-600);
+  }
+}
+
+.metricDescription {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  margin-top: 0.25rem;
+}
+
+.progressBar {
+  width: 6rem;
+  height: 0.5rem;
+  background-color: var(--background-tertiary);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 9999px;
+
+  &.high {
+    background-color: var(--emerald-100);
+  }
+
+  &.medium {
+    background-color: var(--amber-100);
+  }
+
+  &.low {
+    background-color: var(--rose-100);
+  }
+}
+
+.footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.overallMetric {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+.overallLabel {
+  font-weight: 500;
+}

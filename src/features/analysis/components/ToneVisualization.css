@@ -1,0 +1,108 @@
+.tone-visualization {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tone-visualization svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.tone-visualization .tone-line {
+    fill: none;
+    stroke-width: 2;
+    opacity: 0.7;
+}
+
+.tone-visualization .tone-point {
+    transition: all 0.2s ease;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+}
+
+.tone-visualization .tone-point:hover {
+    r: 6;
+    stroke-width: 2;
+}
+
+.tone-visualization .x-axis path,
+.tone-visualization .y-axis path {
+    stroke: #cbd5e0;
+}
+
+.tone-visualization .x-axis line,
+.tone-visualization .y-axis line {
+    stroke: #e2e8f0;
+}
+
+.tone-visualization .x-axis text,
+.tone-visualization .y-axis text {
+    font-size: 12px;
+    fill: #4a5568;
+}
+
+.tone-visualization .axis-label {
+    font-size: 12px;
+    fill: #2d3748;
+}
+
+.tone-visualization .chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    fill: #2d3748;
+}
+
+.tone-visualization .tooltip {
+    position: absolute;
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.tone-visualization .legend text {
+    font-size: 12px;
+    fill: #4a5568;
+}
+
+.tone-visualization .emotional-arcs {
+    font-size: 12px;
+}
+
+.tone-visualization .emotional-arc-label {
+    fill: #4a5568;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .tone-visualization {
+        padding: 10px;
+    }
+
+    .tone-visualization .chart-title {
+        font-size: 14px;
+    }
+
+    .tone-visualization .x-axis text,
+    .tone-visualization .y-axis text,
+    .tone-visualization .axis-label,
+    .tone-visualization .legend text,
+    .tone-visualization .emotional-arc-label {
+        font-size: 10px;
+    }
+
+    .tone-visualization .tone-point {
+        r: 3;
+    }
+
+    .tone-visualization .tone-point:hover {
+        r: 4;
+    }
+} 

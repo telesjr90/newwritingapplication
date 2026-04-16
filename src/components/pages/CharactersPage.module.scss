@@ -1,0 +1,241 @@
+@import '././styles/variables';
+
+.charactersPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.charactersContent {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.charactersSidebar {
+  width: 300px;
+  border-right: $border-width solid var(--border-color);
+  overflow-y: auto;
+}
+
+.characterMain {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-lg;
+}
+
+.noSelection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-color-secondary);
+  text-align: center;
+  padding: $spacing-xl;
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    font-size: 1.1em;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+}
+
+.charactersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: $spacing-lg;
+}
+
+.characterCard {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.characterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.characterRole {
+  font-size: 0.9em;
+  color: $secondary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+}
+
+.characterDescription {
+  color: var(--text-color);
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+}
+
+.characterSection {
+  margin-bottom: $spacing-md;
+
+  h4 {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: var(--text-color);
+  }
+}
+
+.characterTraits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.traitTag {
+  font-size: 0.9em;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  color: var(--text-color);
+  border-radius: $border-radius;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.2);
+  }
+}
+
+.characterRelationships {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.relationshipItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.relationshipName {
+  font-weight: 500;
+}
+
+.relationshipType {
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.characterArc {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.arcStatus,
+.arcPhase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+}
+
+.statusBadge {
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius;
+  font-weight: 500;
+
+  &.notStarted {
+    background-color: rgba($secondary-color, 0.1);
+    color: $secondary-color;
+  }
+
+  &.inProgress {
+    background-color: rgba($primary-color, 0.1);
+    color: $primary-color;
+  }
+
+  &.complete {
+    background-color: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+}
+
+.actionButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+
+  &:last-child {
+    color: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+}

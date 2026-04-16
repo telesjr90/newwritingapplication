@@ -1,0 +1,79 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.xAxis,
+.yAxis {
+  path,
+  line {
+    stroke: #e0e0e0;
+  }
+
+  text {
+    fill: #666;
+    font-size: 12px;
+  }
+}
+
+.axisLabel {
+  fill: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.characterGroup {
+  pointer-events: none;
+}
+
+.groupLabel {
+  fill: #666;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.interactionLine {
+  cursor: pointer;
+  transition: stroke-opacity 0.2s;
+
+  &:hover {
+    stroke-opacity: 1;
+  }
+}
+
+.characterMarker {
+  transition: r 0.2s;
+
+  &:hover {
+    r: 7;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}

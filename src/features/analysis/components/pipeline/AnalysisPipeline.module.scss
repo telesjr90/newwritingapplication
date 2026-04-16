@@ -1,0 +1,233 @@
+.analysisPipeline {
+  padding: 2rem;
+  background-color: var(--surface-background, #ffffff);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  .pipelineHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary, #1a1a1a);
+    }
+
+    .startButton {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffffff;
+      background-color: var(--primary-color, #2563eb);
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background-color: var(--primary-color-dark, #1d4ed8);
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        background-color: var(--disabled-color, #9ca3af);
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .pipelineSteps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    padding: 0 1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      right: 2rem;
+      height: 2px;
+      background-color: var(--border-color, #e5e7eb);
+      z-index: 1;
+    }
+
+    .step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+
+      .stepLabel {
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary, #6b7280);
+        text-align: center;
+      }
+
+      .stepIndicator {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 2px solid var(--border-color, #e5e7eb);
+        position: relative;
+        transition: all 0.3s ease;
+
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 0.75rem;
+          height: 0.75rem;
+          border-radius: 50%;
+          background-color: var(--border-color, #e5e7eb);
+          transition: all 0.3s ease;
+        }
+      }
+
+      .stepDescription {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        color: var(--text-secondary, #6b7280);
+        white-space: nowrap;
+      }
+
+      &.active {
+        .stepLabel {
+          color: var(--primary-color, #2563eb);
+        }
+
+        .stepIndicator {
+          border-color: var(--primary-color, #2563eb);
+
+          &::after {
+            background-color: var(--primary-color, #2563eb);
+          }
+        }
+
+        .stepDescription {
+          color: var(--primary-color, #2563eb);
+        }
+      }
+
+      &.complete {
+        .stepLabel {
+          color: var(--success-color, #10b981);
+        }
+
+        .stepIndicator {
+          border-color: var(--success-color, #10b981);
+          background-color: var(--success-color, #10b981);
+
+          &::after {
+            background-color: #ffffff;
+            width: 1rem;
+            height: 1rem;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+          }
+        }
+      }
+    }
+  }
+
+  .pipelineStatus {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--surface-background-alt, #f9fafb);
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+
+    .statusMessage {
+      margin: 0 0 1rem;
+      color: var(--text-primary, #1a1a1a);
+      font-size: 1rem;
+    }
+
+    .error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--error-color, #ef4444);
+
+      .errorIcon {
+        font-size: 1.25rem;
+      }
+
+      .errorMessage {
+        margin: 0;
+        font-size: 1rem;
+      }
+    }
+
+    .progressBar {
+      height: 0.25rem;
+      background-color: var(--border-color, #e5e7eb);
+      border-radius: 0.125rem;
+      overflow: hidden;
+
+      .progressFill {
+        height: 100%;
+        background-color: var(--primary-color, #2563eb);
+        transition: width 0.3s ease;
+      }
+    }
+  }
+
+  .summary {
+    background-color: var(--surface-background-alt, #f9fafb);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+
+    h3 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary, #1a1a1a);
+    }
+
+    .summaryStats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+        background-color: #ffffff;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+        .label {
+          font-size: 0.875rem;
+          color: var(--text-secondary, #6b7280);
+          margin-bottom: 0.5rem;
+        }
+
+        .value {
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: var(--text-primary, #1a1a1a);
+        }
+      }
+    }
+  }
+}

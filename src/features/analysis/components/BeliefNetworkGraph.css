@@ -1,0 +1,87 @@
+.belief-network-graph {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #f7fafc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.belief-network-graph svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.belief-link {
+    cursor: pointer;
+    transition: stroke-opacity 0.2s;
+}
+
+.belief-link:hover {
+    stroke-opacity: 1 !important;
+}
+
+.belief-node {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.belief-node:hover {
+    transform: scale(1.05);
+}
+
+.belief-text {
+    fill: #2d3748;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.confidence-bar {
+    pointer-events: none;
+}
+
+.confidence-fill {
+    pointer-events: none;
+}
+
+.tooltip {
+    position: absolute;
+    padding: 8px 12px;
+    background-color: rgba(45, 55, 72, 0.9);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1000;
+    max-width: 200px;
+    white-space: pre-wrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tooltip strong {
+    color: #a0aec0;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Dark mode styles */
+@media (prefers-color-scheme: dark) {
+    .belief-network-graph {
+        background-color: #1a202c;
+    }
+
+    .belief-text {
+        fill: #e2e8f0;
+    }
+
+    .tooltip {
+        background-color: rgba(26, 32, 44, 0.9);
+    }
+
+    .tooltip strong {
+        color: #cbd5e0;
+    }
+} 

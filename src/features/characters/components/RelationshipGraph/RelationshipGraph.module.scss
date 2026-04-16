@@ -1,0 +1,54 @@
+.graphContainer {
+  width: 100%;
+  height: 500px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: var(--background-color-secondary);
+}
+
+.graph {
+  width: 100%;
+  height: 100%;
+}
+
+.node {
+  fill: var(--primary-color);
+  stroke: var(--background-color);
+  stroke-width: 2px;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+
+  &:hover {
+    fill: var(--primary-color-hover);
+  }
+
+  &[data-role='protagonist'] {
+    fill: var(--success-color);
+  }
+
+  &[data-role='antagonist'] {
+    fill: var(--error-color);
+  }
+
+  &[data-role='supporting'] {
+    fill: var(--warning-color);
+  }
+
+  &[data-role='minor'] {
+    fill: var(--info-color);
+  }
+}
+
+.link {
+  stroke: var(--border-color);
+  stroke-opacity: 0.6;
+  pointer-events: none;
+}
+
+.label {
+  font-size: 12px;
+  fill: var(--text-color);
+  pointer-events: none;
+  user-select: none;
+}

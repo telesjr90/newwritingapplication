@@ -1,0 +1,274 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.sidebar {
+  width: 250px;
+  padding: 20px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+}
+
+.writing-goals {
+  margin-bottom: 30px;
+}
+
+.writing-goals h2,
+.quick-access h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.goal-item {
+  margin-bottom: 15px;
+}
+
+.goal-label {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.goal-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 6px;
+  background-color: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #4285f4;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.goal-numbers {
+  font-size: 12px;
+  color: #666;
+  min-width: 60px;
+  text-align: right;
+}
+
+.quick-access ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-access li {
+  margin-bottom: 10px;
+}
+
+.quick-access a {
+  color: #4285f4;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.quick-access a:hover {
+  text-decoration: underline;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.editor-section {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+}
+
+.editor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.toolbar-btn {
+  padding: 4px 8px;
+  font-weight: 500;
+  color: #666;
+  background-color: transparent;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.toolbar-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.analyze-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #4285f4;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.analyze-btn:hover {
+  background-color: #3367d6;
+}
+
+.analyze-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.analysis-panel {
+  width: 300px;
+  padding: 20px;
+  background-color: #ffffff;
+  overflow-y: auto;
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.analysis-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.analysis-score {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.score-trend {
+  color: #34a853;
+  margin-left: 5px;
+}
+
+.analysis-sections {
+  margin-bottom: 30px;
+}
+
+.analysis-section {
+  margin-bottom: 20px;
+}
+
+.analysis-section h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.meter-bar {
+  height: 6px;
+  background-color: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--value);
+  background-color: #4285f4;
+  border-radius: 3px;
+}
+
+.improvement-suggestions {
+  margin-bottom: 30px;
+}
+
+.improvement-suggestions h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.improvement-suggestions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.improvement-suggestions li {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.improvement-suggestions li::before {
+  content: '↗';
+  position: absolute;
+  left: 0;
+  color: #fbbc05;
+}
+
+.analysis-features {
+  margin-top: 30px;
+}
+
+.feature-section {
+  margin-bottom: 20px;
+}
+
+.feature-section h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.feature-btn {
+  width: 100%;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  color: #4285f4;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.feature-btn:hover {
+  background-color: #f1f3f4;
+}

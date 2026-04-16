@@ -1,0 +1,390 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.world-building-analysis {
+  @include mix.panel-base;
+  height: 100%;
+}
+
+.header {
+  @include mix.header-base;
+
+  .title {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-color-primary);
+  }
+
+  .actions {
+    @include mix.flex(row, flex-end, center);
+    gap: var(--spacing-sm);
+  }
+}
+
+.content {
+  @include mix.content-base;
+  gap: var(--spacing-lg);
+}
+
+.world-map {
+  @include mix.card-base;
+  margin: var(--spacing-md);
+
+  .map-header {
+    @include mix.card-header;
+
+    .map-title {
+      font-weight: 500;
+      color: var(--text-color-primary);
+    }
+  }
+
+  .map-content {
+    @include mix.card-content;
+    min-height: 400px;
+    position: relative;
+
+    .map-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .map-location {
+      @include mix.card-base;
+      position: absolute;
+      min-width: 200px;
+      z-index: 2;
+      background-color: var(--surface-background);
+
+      &--major {
+        border-color: var(--primary-color);
+      }
+
+      &--minor {
+        border-color: var(--text-color-secondary);
+      }
+
+      &--landmark {
+        border-color: var(--success-color);
+      }
+
+      .location-header {
+        @include mix.flex(row, space-between, center);
+        padding: var(--spacing-sm);
+        background-color: var(--surface-background-alt);
+        border-bottom: 1px solid var(--border-color);
+
+        .location-name {
+          font-weight: 500;
+          color: var(--text-color-primary);
+        }
+
+        .location-type {
+          font-size: var(--font-size-sm);
+          color: var(--text-color-secondary);
+        }
+      }
+
+      .location-content {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+        color: var(--text-color-secondary);
+      }
+    }
+  }
+}
+
+.element-categories {
+  @include mix.grid(repeat(auto-fill, minmax(300px, 1fr)), var(--spacing-md));
+  padding: var(--spacing-md);
+
+  .category-card {
+    @include mix.card-base;
+
+    .card-header {
+      @include mix.card-header;
+
+      .category-title {
+        font-weight: 500;
+        color: var(--text-color-primary);
+      }
+
+      .category-count {
+        font-size: var(--font-size-sm);
+        color: var(--text-color-secondary);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        background-color: var(--surface-background-alt);
+        border-radius: var(--border-radius-sm);
+      }
+    }
+
+    .card-content {
+      @include mix.card-content;
+
+      .element-list {
+        @include mix.flex(column);
+        gap: var(--spacing-sm);
+
+        .element-item {
+          @include mix.flex(column);
+          gap: var(--spacing-xs);
+          padding: var(--spacing-sm);
+          background-color: var(--surface-background-alt);
+          border-radius: var(--border-radius-sm);
+
+          .element-header {
+            @include mix.flex(row, space-between, center);
+
+            .element-name {
+              font-weight: 500;
+              color: var(--text-color-primary);
+            }
+
+            .element-status {
+              font-size: var(--font-size-sm);
+              color: var(--text-color-secondary);
+            }
+          }
+
+          .element-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-color-secondary);
+            line-height: 1.5;
+          }
+
+          .element-references {
+            @include mix.flex(row, flex-start, center);
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+
+            .reference-chip {
+              font-size: var(--font-size-sm);
+              color: var(--primary-color);
+              background-color: var(--primary-color-alpha);
+              padding: var(--spacing-xs) var(--spacing-sm);
+              border-radius: var(--border-radius-sm);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.hierarchy-tree {
+  @include mix.card-base;
+  margin: var(--spacing-md);
+
+  .tree-header {
+    @include mix.card-header;
+
+    .tree-title {
+      font-weight: 500;
+      color: var(--text-color-primary);
+    }
+  }
+
+  .tree-content {
+    @include mix.card-content;
+
+    .tree-node {
+      @include mix.flex(column);
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm);
+      margin-left: var(--spacing-md);
+      border-left: 2px solid var(--border-color);
+
+      &:first-child {
+        margin-left: 0;
+        border-left: none;
+      }
+
+      .node-content {
+        @include mix.card-base;
+        background-color: var(--surface-background-alt);
+
+        .node-header {
+          @include mix.flex(row, space-between, center);
+          padding: var(--spacing-sm);
+          border-bottom: 1px solid var(--border-color);
+
+          .node-title {
+            font-weight: 500;
+            color: var(--text-color-primary);
+          }
+
+          .node-type {
+            font-size: var(--font-size-sm);
+            color: var(--text-color-secondary);
+          }
+        }
+
+        .node-description {
+          padding: var(--spacing-sm);
+          font-size: var(--font-size-sm);
+          color: var(--text-color-secondary);
+        }
+      }
+
+      .node-children {
+        @include mix.flex(column);
+        gap: var(--spacing-sm);
+      }
+    }
+  }
+}
+
+.timeline {
+  @include mix.card-base;
+  margin: var(--spacing-md);
+
+  .timeline-header {
+    @include mix.card-header;
+
+    .timeline-title {
+      font-weight: 500;
+      color: var(--text-color-primary);
+    }
+  }
+
+  .timeline-content {
+    @include mix.card-content;
+
+    .timeline-track {
+      @include mix.flex(column);
+      gap: var(--spacing-md);
+      position: relative;
+      padding-left: var(--spacing-xl);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: var(--border-color);
+      }
+
+      .timeline-event {
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: calc(-1 * var(--spacing-xl) + 2px);
+          top: var(--spacing-sm);
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background-color: var(--surface-background);
+          border: 2px solid var(--primary-color);
+        }
+
+        .event-content {
+          @include mix.card-base;
+          background-color: var(--surface-background-alt);
+
+          .event-header {
+            @include mix.flex(row, space-between, center);
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+
+            .event-title {
+              font-weight: 500;
+              color: var(--text-color-primary);
+            }
+
+            .event-date {
+              font-size: var(--font-size-sm);
+              color: var(--text-color-secondary);
+            }
+          }
+
+          .event-description {
+            padding: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+            color: var(--text-color-secondary);
+            line-height: 1.5;
+          }
+
+          .event-impact {
+            padding: var(--spacing-sm);
+            border-top: 1px solid var(--border-color);
+            font-size: var(--font-size-sm);
+            color: var(--primary-color);
+            background-color: var(--primary-color-alpha);
+          }
+        }
+      }
+    }
+  }
+}
+
+.filters {
+  @include mix.flex(row, flex-start, center);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+
+  .filter-group {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-sm);
+
+    .filter-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-color-secondary);
+    }
+  }
+}
+
+.empty-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+  text-align: center;
+
+  .empty-icon {
+    font-size: 48px;
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .empty-text {
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+.loading-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+
+  .loading-spinner {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .loading-text {
+    color: var(--text-color-secondary);
+  }
+}
+
+.error-state {
+  @include mix.flex(column, center, center);
+  padding: var(--spacing-xl);
+  text-align: center;
+
+  .error-icon {
+    font-size: 48px;
+    color: var(--error-color);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .error-text {
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+}

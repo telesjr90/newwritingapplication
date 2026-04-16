@@ -1,0 +1,92 @@
+@use '@/styles/abstracts/variables' as vars;
+@use '@/styles/abstracts/mixins' as mix;
+
+.world-builder {
+  @include mix.panel-base;
+  padding: vars.$spacing-lg;
+
+  &__header {
+    @include mix.flex(row, space-between, center);
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__title {
+    @include mix.heading-2;
+    color: var(--text-primary);
+  }
+
+  &__content {
+    @include mix.grid(1fr, vars.$spacing-md);
+
+    @include mix.breakpoint(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mix.breakpoint(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__section {
+    @include mix.card;
+
+    &--active {
+      border-color: var(--primary-color);
+      box-shadow: vars.$shadow-md;
+    }
+  }
+
+  &__input {
+    @include mix.input-base;
+    margin-bottom: vars.$spacing-sm;
+  }
+
+  &__button {
+    @include mix.button-base;
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+
+    &:hover:not(:disabled) {
+      background-color: var(--primary-color-dark);
+    }
+
+    &--secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: vars.$border-width solid var(--border-color);
+
+      &:hover:not(:disabled) {
+        background-color: var(--bg-tertiary);
+        border-color: var(--border-hover);
+      }
+    }
+  }
+
+  &__scroll-container {
+    @include mix.scrollbar;
+    max-height: calc(100vh - vars.$header-height - vars.$toolbar-height - vars.$spacing-xl * 2);
+    overflow-y: auto;
+  }
+}
+
+// Dark theme support
+:global(.dark) {
+  .world-builder {
+    --background-primary: var(--dark-background);
+    --background-secondary: var(--dark-surface);
+    --background-tertiary: var(--dark-surface-elevated);
+    --border-color: var(--dark-border);
+    --scrollbar-thumb: var(--dark-scrollbar);
+  }
+}
+
+// Light theme support
+:global(.light) {
+  .world-builder {
+    --background-primary: var(--light-background);
+    --background-secondary: var(--light-surface);
+    --background-tertiary: var(--light-surface-elevated);
+    --border-color: var(--light-border);
+    --scrollbar-thumb: var(--light-scrollbar);
+  }
+}

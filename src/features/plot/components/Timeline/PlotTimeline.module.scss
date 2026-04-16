@@ -1,0 +1,120 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.timeline {
+  @include mix.flex(column);
+  height: 100%;
+  background-color: var(--surface-background);
+}
+
+.timelineHeader {
+  @include mix.flex(row, space-between, center);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-color-primary);
+    margin: 0;
+  }
+}
+
+.timelineContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+}
+
+.timelinePoint {
+  @include mix.flex(row);
+  margin-bottom: var(--spacing-lg);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+
+    .timelineCard {
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .dot {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.timelineConnector {
+  @include mix.flex(column, center, center);
+  width: 50px;
+  margin-right: var(--spacing-md);
+  position: relative;
+
+  .line {
+    position: absolute;
+    top: 24px;
+    bottom: -40px;
+    width: 2px;
+    background-color: var(--border-color);
+  }
+
+  .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 3px solid var(--surface-background);
+    z-index: 1;
+    transition: transform 0.2s ease;
+  }
+}
+
+.timelineCard {
+  flex: 1;
+  background-color: var(--surface-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  transition: all 0.2s ease;
+
+  .chapter {
+    font-size: var(--font-size-sm);
+    color: var(--text-color-secondary);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  h3 {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--text-color-primary);
+    margin: 0 0 var(--spacing-xs);
+  }
+
+  p {
+    color: var(--text-color-secondary);
+    margin: 0 0 var(--spacing-md);
+    line-height: 1.5;
+  }
+
+  .metadata {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-sm);
+
+    .type,
+    .impact {
+      font-size: var(--font-size-sm);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--border-radius-sm);
+      background-color: var(--surface-background-alt);
+    }
+
+    .type {
+      color: var(--primary-color);
+    }
+
+    .impact {
+      color: var(--text-color-secondary);
+    }
+  }
+}

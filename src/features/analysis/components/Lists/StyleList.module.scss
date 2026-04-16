@@ -1,0 +1,54 @@
+.container {
+  height: 100%;
+  overflow: auto;
+}
+
+.title {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.list {
+  padding: 0;
+}
+
+.listItem {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.metricInfo {
+  width: 100%;
+}
+
+.metricDetails {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.progressContainer {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.details {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+}
+
+.detail {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+}

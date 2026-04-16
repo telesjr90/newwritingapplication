@@ -1,0 +1,136 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.plotStructure {
+  padding: var(--spacing-lg);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+.structureHeader {
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 var(--spacing-xs);
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+.acts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.act {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+}
+
+.actHeader {
+  margin-bottom: var(--spacing-md);
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 var(--spacing-xs);
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+.actContent {
+  position: relative;
+  padding: var(--spacing-lg) 0;
+}
+
+.actTimeline {
+  position: relative;
+  height: 4px;
+  background-color: var(--border-color);
+  margin: var(--spacing-xl) 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transform: translateY(-50%);
+  }
+}
+
+.plotPoint {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  .plotPointMarker {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--background-primary);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  .plotPointContent {
+    position: absolute;
+    top: calc(100% + var(--spacing-md));
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--background-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-sm);
+    width: 200px;
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 var(--spacing-xs);
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+  }
+
+  &.setup .plotPointMarker {
+    background-color: var(--info-color);
+  }
+
+  &.conflict .plotPointMarker {
+    background-color: var(--warning-color);
+  }
+
+  &.rising-action .plotPointMarker {
+    background-color: var(--primary-color);
+  }
+
+  &.climax .plotPointMarker {
+    background-color: var(--danger-color);
+  }
+
+  &.resolution .plotPointMarker {
+    background-color: var(--success-color);
+  }
+}

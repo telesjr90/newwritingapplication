@@ -1,0 +1,15 @@
+.container {
+  @apply space-y-4;
+}
+
+.section {
+  @apply mb-4;
+}
+
+.sectionTitle {
+  @apply text-lg font-semibold mb-2;
+}
+
+.remediation {
+  @apply mt-2;
+}

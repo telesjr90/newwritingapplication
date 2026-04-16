@@ -1,0 +1,25 @@
+.tag {
+    display: inline-block;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+} 
+
+input {
+    margin-bottom: 10px;
+} 
+
+.version-history {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+} 
+
+.comments {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+} 

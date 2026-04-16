@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dramatica Analysis Test</title>
+    <!-- Include React, ReactDOM, and Material UI -->
+    <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/@mui/material@5.0.0/umd/material-ui.development.js"
+    ></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+          'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .app {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .app-header {
+        margin-bottom: 30px;
+        border-bottom: 1px solid #eaeaea;
+        padding-bottom: 20px;
+      }
+
+      /* Analysis Container Styles */
+      .analysis-container {
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-container {
+        margin-bottom: 20px;
+      }
+
+      .text-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        min-height: 150px;
+        font-family: inherit;
+        margin-bottom: 16px;
+      }
+
+      .button-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .analyze-button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .analyze-button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+      }
+
+      .cancel-button {
+        padding: 8px 16px;
+        background-color: #ff3b30;
+        color: white;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      /* Tab styles */
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 20px;
+      }
+
+      .tab {
+        padding: 10px 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        font-weight: 500;
+      }
+
+      .tab.active {
+        border-bottom-color: #0066cc;
+        color: #0066cc;
+      }
+
+      .tab-panel {
+        padding: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+      const { Typography, Box, LinearProgress } = MaterialUI;
+
+      // Simple stub for NetworkGraph component
+      const NetworkGraph = ({ nodes, edges }) => {
+        return (
+          <div className="network-graph">
+            <h3>Network Graph</h3>
+            <p>
+              Displaying {nodes?.length || 0} nodes and {edges?.length || 0} edges
+            </p>
+            <svg
+              width="800"
+              height="400"
+              style={{ border: '1px solid #ddd', background: '#f5f5f5' }}
+            >
+              {/* Simplified visualization */}
+              {nodes &&
+                nodes.map((node, i) => (
+                  <g key={node.id}>
+                    <circle cx={100 + i * 70} cy={200} r={20} fill="#2196f3" />
+                    <text x={100 + i * 70} y={200} textAnchor="middle" fill="white">
+                      {node.label?.substring(0, 1) || '?'}
+                    </text>
+                  </g>
+                ))}
+            </svg>
+          </div>
+        );
+      };
+
+      // ThemeVisualization component
+      const ThemeVisualization = ({ data, isLoading }) => {
+        if (isLoading) return <div>Loading theme data...</div>;
+        if (!data || data.length === 0) return <div>No theme data available</div>;
+
+        return (
+          <div className="theme-visualization">
+            <h3>Theme Analysis</h3>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gap: '16px',
+              }}
+            >
+              {data.map(theme => (
+                <div
+                  key={theme.id}
+                  style={{ border: '1px solid #ddd', padding: '16px', borderRadius: '4px' }}
+                >
+                  <h4>{theme.name}</h4>
+                  <p>{theme.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      // BeliefSystemVisualization component
+      const BeliefSystemVisualization = ({ data, isLoading }) => {
+        if (isLoading) return <div>Loading belief system data...</div>;
+        if (!data || data.length === 0) return <div>No belief system data available</div>;
+
+        return (
+          <div className="belief-visualization">
+            <h3>Belief System Analysis</h3>
+            <div>
+              {data.map(belief => (
+                <div
+                  key={belief.id}
+                  style={{
+                    border: '1px solid #ddd',
+                    padding: '16px',
+                    borderRadius: '4px',
+                    marginBottom: '16px',
+                  }}
+                >
+                  <h4>{belief.statement}</h4>
+                  <p>
+                    Type: {belief.type} | Confidence: {Math.round(belief.confidence * 100)}%
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      // Main App component
+      const App = () => {
+        const [text, setText] = useState('');
+        const [activeTab, setActiveTab] = useState(0);
+        const [isAnalyzing, setIsAnalyzing] = useState(false);
+        const [progress, setProgress] = useState(0);
+        const [result, setResult] = useState(null);
+
+        // Mock data
+        const mockData = {
+          characters: [
+            { id: 'char1', name: 'John', label: 'John', type: 'protagonist' },
+            { id: 'char2', name: 'Mary', label: 'Mary', type: 'supporting' },
+            { id: 'char3', name: 'Villain', label: 'Villain', type: 'antagonist' },
+          ],
+          links: [
+            { source: 'char1', target: 'char2', type: 'friend' },
+            { source: 'char1', target: 'char3', type: 'enemy' },
+          ],
+          themes: [
+            {
+              id: 'theme1',
+              name: 'Redemption',
+              description: 'The journey of personal redemption and forgiveness',
+              prominence: 0.8,
+            },
+            {
+              id: 'theme2',
+              name: 'Justice',
+              description: 'The nature of true justice in a corrupt world',
+              prominence: 0.75,
+            },
+          ],
+          beliefs: [
+            {
+              id: 'belief1',
+              statement: 'The end justifies the means',
+              type: 'Moral',
+              confidence: 0.8,
+            },
+            {
+              id: 'belief2',
+              statement: 'True justice requires mercy',
+              type: 'Philosophical',
+              confidence: 0.75,
+            },
+          ],
+        };
+
+        const handleAnalyze = e => {
+          e.preventDefault();
+          if (text.length < 10) return;
+
+          setIsAnalyzing(true);
+          setProgress(0);
+
+          // Simulate analysis progress
+          const interval = setInterval(() => {
+            setProgress(prev => {
+              if (prev >= 100) {
+                clearInterval(interval);
+                setIsAnalyzing(false);
+                setResult(mockData);
+                return 100;
+              }
+              return prev + 10;
+            });
+          }, 500);
+        };
+
+        const handleCancel = () => {
+          setIsAnalyzing(false);
+          setProgress(0);
+        };
+
+        return (
+          <div className="app">
+            <header className="app-header">
+              <h1>Dramatica Analysis Tool</h1>
+            </header>
+
+            <main className="analysis-container">
+              <form className="form-container" onSubmit={handleAnalyze}>
+                <label
+                  htmlFor="script-input"
+                  style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}
+                >
+                  Script Content
+                </label>
+                <textarea
+                  id="script-input"
+                  className="text-input"
+                  value={text}
+                  onChange={e => setText(e.target.value)}
+                  placeholder="Enter your script text here..."
+                  required
+                />
+
+                <div className="button-container">
+                  <button
+                    type="submit"
+                    className="analyze-button"
+                    disabled={isAnalyzing || text.length < 10}
+                  >
+                    {isAnalyzing ? 'Analyzing...' : 'Analyze Script'}
+                  </button>
+
+                  {isAnalyzing && (
+                    <button type="button" className="cancel-button" onClick={handleCancel}>
+                      Cancel
+                    </button>
+                  )}
+                </div>
+              </form>
+
+              {isAnalyzing && (
+                <div style={{ width: '100%', marginTop: '16px', marginBottom: '16px' }}>
+                  <div
+                    style={{
+                      height: '4px',
+                      width: '100%',
+                      backgroundColor: '#eee',
+                      borderRadius: '2px',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${progress}%`,
+                        backgroundColor: '#0066cc',
+                        borderRadius: '2px',
+                        transition: 'width 0.3s ease',
+                      }}
+                    />
+                  </div>
+                  <div style={{ marginTop: '4px' }}>{progress}% complete</div>
+                </div>
+              )}
+
+              <div className="tabs" role="tablist">
+                {['Characters', 'Themes', 'Belief Systems'].map((tab, index) => (
+                  <button
+                    key={tab}
+                    className={`tab ${activeTab === index ? 'active' : ''}`}
+                    onClick={() => setActiveTab(index)}
+                    role="tab"
+                    aria-selected={activeTab === index}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+
+              <div className="tab-panel" role="tabpanel" hidden={activeTab !== 0}>
+                {result ? (
+                  <NetworkGraph nodes={result.characters} edges={result.links} />
+                ) : (
+                  <div>No character data available. Analyze a script to see results.</div>
+                )}
+              </div>
+
+              <div className="tab-panel" role="tabpanel" hidden={activeTab !== 1}>
+                <ThemeVisualization data={result?.themes} isLoading={isAnalyzing} />
+              </div>
+
+              <div className="tab-panel" role="tabpanel" hidden={activeTab !== 2}>
+                <BeliefSystemVisualization data={result?.beliefs} isLoading={isAnalyzing} />
+              </div>
+            </main>
+          </div>
+        );
+      };
+
+      ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+  </body>
+</html>

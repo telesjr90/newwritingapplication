@@ -1,0 +1,60 @@
+// Generated empty style file
+
+.narrativeAnalysis {
+  margin: 1rem 0;
+
+  .divider {
+    margin: 2rem 0;
+  }
+
+  .synopsis {
+    margin-bottom: 2rem;
+  }
+
+  .structure {
+    .structureSection {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background-color: var(--mui-palette-background-default);
+      border-radius: var(--mui-shape-borderRadius);
+
+      &:first-child {
+        margin-top: 1rem;
+      }
+
+      &:last-child {
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  .dialogue {
+    .dialogueExamples {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: var(--mui-palette-background-default);
+      border-radius: var(--mui-shape-borderRadius);
+    }
+  }
+
+  .settings {
+    .setting {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background-color: var(--mui-palette-background-default);
+      border-radius: var(--mui-shape-borderRadius);
+
+      &:first-child {
+        margin-top: 1rem;
+      }
+
+      &:last-child {
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  .content {
+    margin-top: 1rem;
+  }
+}

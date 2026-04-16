@@ -1,0 +1,35 @@
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tertiary);
+}
+
+.theme-toggle .material-icons {
+  color: var(--text-secondary);
+  font-size: 20px;
+}
+
+.theme-select {
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.theme-select:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.theme-select option {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--spacing-sm);
+}

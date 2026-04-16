@@ -1,0 +1,98 @@
+.container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0 0 24px;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metricLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.metricValue {
+  font-size: 14px;
+  font-weight: 600;
+
+  &.high {
+    color: #38a169;
+  }
+
+  &.medium {
+    color: #d69e2e;
+  }
+
+  &.low {
+    color: #e53e3e;
+  }
+}
+
+.progressBar {
+  height: 6px;
+  background: #edf2f7;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  transition: width 0.3s ease;
+
+  &.high {
+    background: #38a169;
+  }
+
+  &.medium {
+    background: #d69e2e;
+  }
+
+  &.low {
+    background: #e53e3e;
+  }
+}
+
+.summary {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.summaryTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0 0 12px;
+}
+
+.summaryText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a5568;
+  margin: 0;
+}

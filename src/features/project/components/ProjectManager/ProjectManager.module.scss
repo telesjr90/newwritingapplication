@@ -1,0 +1,146 @@
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  border-right: 1px solid var(--mui-palette-divider);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebarHeader {
+  padding: 1rem;
+  border-bottom: 1px solid var(--mui-palette-divider);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.buttonPrimary {
+  background-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--mui-palette-primary-dark);
+  }
+
+  &:disabled {
+    background-color: var(--mui-palette-action-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.buttonDanger {
+  background-color: var(--mui-palette-error-main);
+  color: var(--mui-palette-error-contrastText);
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--mui-palette-error-dark);
+  }
+}
+
+.error {
+  padding: 1rem;
+  background-color: var(--mui-palette-error-light);
+  color: var(--mui-palette-error-main);
+  margin: 1rem;
+  border-radius: 4px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.projectList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.projectItem {
+  padding: 1rem;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: var(--mui-palette-action-hover);
+  }
+
+  &.selected {
+    border-color: var(--mui-palette-primary-main);
+    background-color: var(--mui-palette-action-selected);
+  }
+}
+
+.projectTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.description {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--mui-palette-text-secondary);
+}
+
+.projectMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--mui-palette-text-secondary);
+}
+
+.date {
+  font-size: 0.75rem;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.noSelection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--mui-palette-text-secondary);
+}
+
+.emptyState {
+  text-align: center;
+  color: var(--mui-palette-text-secondary);
+  padding: 2rem;
+
+  p {
+    margin-bottom: 1rem;
+  }
+}

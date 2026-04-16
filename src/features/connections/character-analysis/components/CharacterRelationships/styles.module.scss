@@ -1,0 +1,55 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.networkContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.node {
+  cursor: pointer;
+  transition: r 0.2s ease;
+
+  &:hover {
+    r: 25;
+  }
+
+  &.selected {
+    stroke: #ff5722;
+    stroke-width: 3px;
+  }
+}
+
+.link {
+  stroke: #ccc;
+  stroke-width: 2px;
+  stroke-opacity: 0.6;
+}
+
+.nodeLabel {
+  font-size: 12px;
+  fill: #666;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tooltip {
+  position: absolute;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.tooltipContent {
+  white-space: nowrap;
+}

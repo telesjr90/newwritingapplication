@@ -1,0 +1,151 @@
+// FileUpload.module.scss
+@use '@/styles/abstracts/variables' as vars;
+@use '@/styles/abstracts/mixins' as mix;
+
+.file-upload {
+  @include mix.panel-base;
+
+  &__dropzone {
+    @include mix.flex(column, center, center);
+    padding: vars.$spacing-xl;
+    border: 2px dashed var(--border-color);
+    border-radius: vars.$border-radius;
+    transition: vars.$transition-base;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--primary-color);
+      background-color: var(--bg-secondary);
+    }
+
+    &--dragging {
+      border-color: var(--primary-color);
+      background-color: var(--bg-secondary);
+    }
+
+    &--error {
+      border-color: var(--error-color);
+      background-color: color.adjust(var(--error-color), $alpha: -0.9);
+    }
+  }
+
+  &__icon {
+    color: var(--text-secondary);
+    font-size: vars.$font-size-2xl;
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__text {
+    @include mix.text-clamp(2);
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: vars.$spacing-sm;
+  }
+
+  &__helper-text {
+    font-size: vars.$font-size-sm;
+    color: var(--text-secondary);
+  }
+
+  &__error-message {
+    color: var(--error-color);
+    font-size: vars.$font-size-sm;
+    margin-top: vars.$spacing-xs;
+  }
+
+  &__file-list {
+    margin-top: vars.$spacing-lg;
+  }
+
+  &__file-item {
+    @include mix.flex(row, space-between, center);
+    padding: vars.$spacing-sm;
+    background-color: var(--bg-secondary);
+    border-radius: vars.$border-radius-sm;
+    margin-bottom: vars.$spacing-xs;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__file-name {
+    @include mix.truncate;
+    flex: 1;
+    margin-right: vars.$spacing-sm;
+  }
+
+  &__remove-button {
+    @include mix.button-base;
+    padding: vars.$spacing-xs;
+    color: var(--error-color);
+    background: transparent;
+
+    &:hover:not(:disabled) {
+      background-color: color.adjust(var(--error-color), $alpha: -0.9);
+    }
+  }
+
+  &__progress {
+    width: 100%;
+    height: 4px;
+    background-color: var(--bg-secondary);
+    border-radius: vars.$border-radius-sm;
+    margin-top: vars.$spacing-xs;
+    overflow: hidden;
+
+    &-bar {
+      height: 100%;
+      background-color: var(--primary-color);
+      transition: width 0.3s ease-in-out;
+    }
+  }
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.uploadContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.uploadIcon {
+  font-size: 2rem;
+  color: #666;
+}
+
+.uploadText {
+  color: #333;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.allowedTypes {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.errorMessage {
+  margin-top: 12px;
+  color: #dc3545;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: #fff;
+  border: 1px solid #dc3545;
+}

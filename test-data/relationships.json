@@ -1,0 +1,10 @@
+{
+  "relationships": [
+    {
+      "sourceId": "support1",
+      "targetId": "core",
+      "type": "dependency",
+      "strength": 0.8
+    }
+  ]
+} 

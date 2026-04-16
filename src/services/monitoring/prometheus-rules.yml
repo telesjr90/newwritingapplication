@@ -1,0 +1,34 @@
+groups:
+  - name: dramatica-analysis
+    rules:
+      - alert: HighErrorRate
+        expr: rate(analysis_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: High error rate in analysis system
+          
+      - alert: SlowAnalysis
+        expr: analysis_duration_seconds > 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Analysis taking longer than expected
+
+      - alert: HighMemoryUsage
+        expr: container_memory_usage_bytes{container="dramatica-analysis"} > 900000000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: High memory usage detected
+
+      - alert: HighCPUUsage
+        expr: rate(container_cpu_usage_seconds_total{container="dramatica-analysis"}[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: High CPU usage detected 

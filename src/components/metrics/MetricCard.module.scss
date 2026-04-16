@@ -1,0 +1,192 @@
+@use '@/styles/abstracts/mixins' as mix;
+
+.metric-card {
+  @include mix.flex(column);
+  padding: var(--spacing-md);
+  background-color: var(--surface-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-normal);
+
+  &:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &.interactive {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.metric-header {
+  @include mix.flex(row, space-between, flex-start);
+  margin-bottom: var(--spacing-sm);
+
+  .title-section {
+    @include mix.flex(column);
+    gap: var(--spacing-xxs);
+
+    .title {
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      color: var(--text-color-secondary);
+    }
+
+    .subtitle {
+      font-size: var(--font-size-xs);
+      color: var(--text-color-tertiary);
+    }
+  }
+
+  .icon {
+    font-size: var(--font-size-xl);
+    color: var(--text-color-secondary);
+  }
+}
+
+.metric-value {
+  @include mix.flex(row, flex-start, baseline);
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+
+  .value {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--text-color-primary);
+    line-height: 1;
+  }
+
+  .unit {
+    font-size: var(--font-size-sm);
+    color: var(--text-color-secondary);
+  }
+}
+
+.trend {
+  @include mix.flex(row, flex-start, center);
+  gap: var(--spacing-xs);
+
+  .trend-value {
+    @include mix.flex(row, flex-start, center);
+    gap: var(--spacing-xxs);
+    padding: var(--spacing-xxs) var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+
+    &.positive {
+      color: var(--success-color);
+      background-color: color-mix(in srgb, var(--success-color) 10%, transparent);
+
+      .trend-icon {
+        color: var(--success-color);
+      }
+    }
+
+    &.negative {
+      color: var(--error-color);
+      background-color: color-mix(in srgb, var(--error-color) 10%, transparent);
+
+      .trend-icon {
+        color: var(--error-color);
+      }
+    }
+
+    &.neutral {
+      color: var(--warning-color);
+      background-color: color-mix(in srgb, var(--warning-color) 10%, transparent);
+
+      .trend-icon {
+        color: var(--warning-color);
+      }
+    }
+  }
+
+  .trend-period {
+    font-size: var(--font-size-xs);
+    color: var(--text-color-secondary);
+  }
+}
+
+.metric-footer {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+
+  .footer-content {
+    @include mix.flex(row, space-between, center);
+
+    .footer-text {
+      font-size: var(--font-size-xs);
+      color: var(--text-color-secondary);
+    }
+
+    .footer-action {
+      @include mix.flex(row, center, center);
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xxs) var(--spacing-xs);
+      border-radius: var(--border-radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--primary-color);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+      }
+
+      .action-icon {
+        font-size: var(--font-size-sm);
+      }
+    }
+  }
+}
+
+// Size variants
+.small {
+  padding: var(--spacing-sm);
+
+  .metric-header {
+    margin-bottom: var(--spacing-xs);
+
+    .icon {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  .metric-value {
+    .value {
+      font-size: var(--font-size-xl);
+    }
+  }
+}
+
+.large {
+  padding: var(--spacing-lg);
+
+  .metric-header {
+    margin-bottom: var(--spacing-md);
+
+    .icon {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  .metric-value {
+    .value {
+      font-size: var(--font-size-3xl);
+    }
+  }
+}

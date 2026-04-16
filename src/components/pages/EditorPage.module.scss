@@ -1,0 +1,118 @@
+@import '@/styles/abstracts/variables';
+@import '@/styles/abstracts/mixins';
+
+.editorPage {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.editorLayout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.leftPanel,
+.rightPanel {
+  width: 300px;
+  height: 100%;
+  background-color: var(--panel-background);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.leftPanel {
+  border-right: 1px solid var(--border-color);
+}
+
+.rightPanel {
+  border-left: 1px solid var(--border-color);
+}
+
+.editorContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--editor-background);
+
+  :global {
+    .monaco-editor {
+      .margin {
+        background-color: var(--editor-margin-background);
+      }
+
+      .minimap {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.panelControls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  z-index: 10;
+
+  &:first-child {
+    left: 300px;
+  }
+
+  &:last-child {
+    right: 300px;
+  }
+}
+
+.toggleButton {
+  width: 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--button-background);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+
+  &:hover {
+    opacity: 1;
+    background-color: var(--button-hover-background);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus-ring-color);
+  }
+}
+
+// Loading state
+:global(.loading-overlay) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--overlay-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}

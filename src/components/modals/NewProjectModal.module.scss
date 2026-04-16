@@ -1,0 +1,95 @@
+@use '@/styles/abstracts/variables' as vars;
+@use '@/styles/abstracts/mixins' as mix;
+
+.modalOverlay {
+  @include mix.flex-center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: vars.$z-index-modal-backdrop;
+}
+
+.modal {
+  background-color: var(--bg-primary);
+  border-radius: vars.$border-radius-lg;
+  box-shadow: vars.$shadow-lg;
+  width: 100%;
+  max-width: 500px;
+  margin: vars.$spacing-md;
+}
+
+.modalHeader {
+  @include mix.flex-between;
+  padding: vars.$spacing-md;
+  border-bottom: vars.$border-width solid var(--border-color);
+
+  h2 {
+    margin: 0;
+    font-size: vars.$font-size-lg;
+    font-weight: vars.$font-weight-semibold;
+  }
+}
+
+.closeButton {
+  @include mix.button-base;
+  padding: vars.$spacing-xs;
+  font-size: vars.$font-size-xl;
+  line-height: 1;
+  color: var(--text-secondary);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.modalContent {
+  padding: vars.$spacing-md;
+}
+
+.formGroup {
+  @include mix.form-group;
+
+  label {
+    @include mix.form-label;
+  }
+
+  input, textarea {
+    @include mix.input-base;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.modalActions {
+  @include mix.flex;
+  justify-content: flex-end;
+  gap: vars.$spacing-sm;
+  margin-top: vars.$spacing-lg;
+}
+
+.primaryButton {
+  @include mix.button-base;
+  background-color: var(--primary-color);
+  color: var(--text-on-primary);
+
+  &:hover {
+    background-color: var(--primary-color-dark);
+  }
+}
+
+.secondaryButton {
+  @include mix.button-base;
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+
+  &:hover {
+    background-color: var(--bg-secondary);
+  }
+}
